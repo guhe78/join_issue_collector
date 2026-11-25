@@ -32,9 +32,8 @@
     <link rel="stylesheet" href="./styles/variables.css" />
     <link rel="stylesheet" href="./styles/font.css" />
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./styles/issue_collector/welcome.css" />
-
     <link rel="stylesheet" href="./styles/login.css" />
+    <link rel="stylesheet" href="./styles/issue_collector/welcome.css" />
 
     <script src="./scripts/login.js" defer></script>
     <script src="./scripts/auth/auth.js" defer></script>
@@ -49,8 +48,8 @@
     </div>
 
     <div class="top-bar">
-      <span>Not a Join user? </span>
-      <a href="./pages/signup.html" class="primary-btn">Sign up</a>
+      <span class="top-bar-subtext">Not a Join user? </span>
+      <a href="./pages/signup.html" class="primary-btn welcome-btn">Sign up</a>
     </div>
 
     <div class="welcome-card">
@@ -68,7 +67,13 @@
       <div class="welcome-button-group">
         <div class="button-group-item">
           <label class="subtext" for="login-button">Are you a stakeholder?</label>
-          <button type="submit" class="primary-btn" id="login-button">Create a request</button>
+          <a
+            href="./pages/issue_collector/stakeholder.html"
+            type="submit"
+            class="primary-btn"
+            id="login-button"
+            >Create a request</a
+          >
         </div>
         <div class="button-group-item">
           <label class="subtext" for="login-guest-button">Are you a team member?</label>
@@ -76,9 +81,9 @@
         </div>
       </div>
 
-      <div class="footer-links">
-        <a href="./pages/privacy-policy.html">Privacy Policy</a>
-        <a href="./pages/legal-notice.html">Legal notice</a>
+      <div class="footer-links welcome-footer-links">
+        <a href="./pages/privacy-policy.html" class="welcome-footer-link">Privacy Policy</a>
+        <a href="./pages/legal-notice.html" class="welcome-footer-link">Legal notice</a>
       </div>
     </div>
   </body>

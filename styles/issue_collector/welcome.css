@@ -5,6 +5,19 @@ body {
   background-color: rgba(42, 54, 71, 1);
 }
 
+.welcome-btn {
+  background-color: rgba(255, 255, 255, 1);
+  color: rgba(18, 70, 88, 1);
+  border: none;
+  padding: 15px 16px;
+  border-radius: 8px;
+}
+
+.top-bar-subtext {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 1);
+}
+
 .welcome-wrapper {
 }
 
@@ -72,4 +85,12 @@ body {
   font-size: 16px;
   padding: 15px 24px;
   border-radius: 8px;
+}
+
+.welcome-footer-link {
+  color: rgba(255, 255, 255, 1);
+}
+
+.footer-links a:hover {
+  color: #29abe3;
 }
