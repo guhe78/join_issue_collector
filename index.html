@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="./styles/login.css" />
     <link rel="stylesheet" href="./styles/issue_collector/welcome.css" />
 
-    <script src="./scripts/login.js" defer></script>
+    <script src="index.js" defer></script>
     <script src="./scripts/auth/auth.js" defer></script>
     <script src="./scripts/config.js" defer></script>
     <script src="./scripts/services.js" defer></script>
@@ -66,7 +66,12 @@
 
       <div class="welcome-button-group">
         <div class="button-group-item">
-          <label class="subtext" for="login-button">Are you a stakeholder?</label>
+          <label class="subtext" for="login-button"
+            ><span id="stakeholder-label"
+              ><img src="./assets/imgs/work.png" alt="Stakeholder" class="label-icon"
+            /></span>
+            Are you a stakeholder?</label
+          >
           <a
             href="./pages/issue_collector/stakeholder.html"
             type="submit"
@@ -76,8 +81,15 @@
           >
         </div>
         <div class="button-group-item">
-          <label class="subtext" for="login-guest-button">Are you a team member?</label>
-          <button type="button" class="secondary-btn" id="login-guest-button">Member Log in</button>
+          <label class="subtext" for="login-guest-button"
+            ><span id="team-member-label"
+              ><img src="./assets/imgs/member.png" alt="Stakeholder" class="label-icon"
+            /></span>
+            Are you a team member?</label
+          >
+          <a href="./pages/login.html" type="button" class="secondary-btn" id="login-guest-button"
+            >Member Log in</a
+          >
         </div>
       </div>
 

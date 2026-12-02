@@ -78,13 +78,18 @@ body {
   gap: 24px;
 }
 
-.button-group-item button {
+.button-group-item button,
+.button-group-item a {
   cursor: pointer;
   font-family: "Open Sans", sans-serif;
   font-weight: normal;
   font-size: 16px;
   padding: 15px 24px;
   border-radius: 8px;
+}
+
+.button-group-item button {
+  padding: 12px 18px;
 }
 
 .welcome-footer-link {

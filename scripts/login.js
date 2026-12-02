@@ -11,30 +11,9 @@ DOM.formLoginEl.addEventListener("submit", async (event) => {
   await userLogin(event);
 });
 DOM.loginGuestButtonEl.addEventListener("click", () => {
-  window.location.href = "./pages/summary.html";
+  window.location.href = "login.html";
   loginGuest();
 });
-
-/**
- * Starts the splash screen animation by adding the appropriate CSS classes and setting timeouts for the animation sequence.
- * @returns {void}
- */
-function startSplash() {
-  let splash = document.getElementById("splash");
-  if (!splash) return;
-  let splashDelay = 800,
-    animationDuration = 900,
-    logoCornerDelay = 150;
-  setTimeout(function () {
-    splash.classList.add("animate");
-    setTimeout(function () {
-      document.body.classList.add("logo-early");
-    }, logoCornerDelay);
-    setTimeout(function () {
-      splash.style.display = "none";
-    }, animationDuration);
-  }, splashDelay);
-}
 
 /**
  * Handles the user login process by validating the input, checking the user credentials, and redirecting to the summary page if successful.
