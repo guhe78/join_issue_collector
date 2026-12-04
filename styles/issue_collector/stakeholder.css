@@ -1,5 +1,97 @@
 .login-logo {
-  width: 46px;
+  height: 56px;
   left: 40px;
   top: 29px;
+}
+
+.content-wrapper {
+  font-family: "Open Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 56px;
+
+  width: 1121px;
+  height: 100vh;
+  padding: 85px 0px;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.back-arrow {
+  cursor: pointer;
+}
+
+.daily-request-limit {
+  font-size: 14px;
+  color: rgba(23, 125, 168, 1);
+}
+
+.stakeholder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.message-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+
+  width: 964px;
+}
+
+.message-wrapper img {
+  object-fit: contain;
+}
+
+.stakeholder-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+
+  text-align: justify;
+}
+
+.stakeholder-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.request-btn {
+  background-color: rgba(42, 54, 71, 1);
+  color: rgba(255, 255, 255, 1);
+  border: none;
+  padding: 15px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+  font-size: 16px;
+
+  align-self: flex-start;
+}
+
+.stakeholder-headline {
+  font-size: 28px;
+  color: rgba(42, 54, 71, 1);
 }

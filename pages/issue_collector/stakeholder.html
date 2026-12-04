@@ -35,21 +35,53 @@
     <link rel="stylesheet" href="../../styles/login.css" />
     <link rel="stylesheet" href="../../styles/issue_collector/stakeholder.css" />
 
-    <script src="../../scripts/login.js" defer></script>
-    <script src="../../scripts/auth/auth.js" defer></script>
-    <script src="../../scripts/config.js" defer></script>
-    <script src="../../scripts/services.js" defer></script>
     <script src="../../scripts/utils/helpers.js"></script>
   </head>
 
   <body class="central-body">
-    <div class="login-wrapper">
+    <div class="content-wrapper">
       <img class="login-logo" src="../../assets/imgs/join-logo.svg" alt="Join logo" />
-
-      <div class="footer-links">
-        <a href="./pages/privacy-policy.html">Privacy Policy</a>
-        <a href="./pages/legal-notice.html">Legal notice</a>
+      <div class="stakeholder-card">
+        <div class="header">
+          <img class="back-arrow" src="../../assets/imgs/arrow-back-dark.png" alt="Back arrow" />
+          <p class="daily-request-limit"><b>0</b> of <b>10</b> requests used today</p>
+        </div>
+        <div class="message-content">
+          <h1>Welcome</h1>
+          <div class="message-wrapper">
+            <div class="stakeholder-message">
+              <p class="stakeholder-headline">
+                Easily create a ticket by sending a request — no extra steps needed.
+              </p>
+              <div class="stakeholder-text-wrapper">
+                <p class="stakeholder-text">
+                  On this platform, you can submit your feature requests via a request form. Our AI
+                  system will automatically generate a ticket with a deadline and priority level.
+                </p>
+                <p class="stakeholder-text">
+                  A total of 10 requests can be created per day. After this limit, request can still
+                  be sent, but they will be manually reviewed by our team instead of generating AI
+                  tickets.
+                </p>
+              </div>
+            </div>
+            <img
+              src="../../assets/imgs/stakeholder-illustration.png"
+              alt="Stakeholder illustration"
+            />
+          </div>
+          <a
+            href="../../pages/issue_collector/request.html"
+            class="request-btn"
+            id="login-stakeholder-button"
+            >Create a request</a
+          >
+        </div>
       </div>
+    </div>
+    <div class="footer-links">
+      <a href="./pages/privacy-policy.html">Privacy Policy</a>
+      <a href="./pages/legal-notice.html">Legal notice</a>
     </div>
   </body>
 </html>

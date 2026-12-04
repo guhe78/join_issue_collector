@@ -1,8 +1,3 @@
-const DOM = {
-  stakeholderLabelEl: document.getElementById("stakeholder-label"),
-  teamMemberLabelEl: document.getElementById("team-member-label"),
-};
-
 /**
  * Starts the splash screen animation by adding the appropriate CSS classes and setting timeouts for the animation sequence.
  * @returns {void}

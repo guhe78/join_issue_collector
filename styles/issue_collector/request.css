@@ -1,0 +1,83 @@
+.login-logo {
+  left: 77px;
+  top: 80px;
+}
+
+.request-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 88px;
+
+  width: 598px;
+  border-radius: 30px;
+  box-shadow: 0 0 14px 3px rgba(0, 0, 0, 0.14);
+}
+
+.back-arrow {
+  position: absolute;
+  top: 20px;
+  left: -110px;
+}
+
+.headline-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.welcome-underline {
+  width: 150px;
+  height: 3px;
+  background-color: rgba(23, 125, 168, 1);
+}
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 422px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  flex: 1;
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 400;
+  width: 422px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 234px;
+}
+
+.submit-btn {
+  padding: 15px 24px;
+  align-self: flex-end;
+}
+
+.input-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+}
+
+.form-group {
+  position: relative;
+}
