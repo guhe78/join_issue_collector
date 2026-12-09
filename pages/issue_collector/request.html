@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="../../styles/issue_collector/request.css" />
 
     <script src="../../scripts/utils/helpers.js"></script>
+    <script src="../../scripts/issue_collector/request.js" defer></script>
   </head>
 
   <body class="central-body">
@@ -49,7 +50,7 @@
         <h2>Your Request</h2>
         <div class="welcome-underline"></div>
       </div>
-      <form class="request-form">
+      <form id="request-form" class="request-form">
         <div class="form-group">
           <img src="../../assets/imgs/person.png" alt="Name icon" class="input-icon" />
           <input type="text" id="name" name="name" placeholder="Name" required />

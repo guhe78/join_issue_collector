@@ -1,0 +1,432 @@
+{
+  "name": "Contact Form - AI Request Analysis",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "join_issue",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8eef13a9-b5de-46bf-b6d7-8499ba7cd46d",
+      "name": "POST - Contact Webhook",
+      "webhookId": "caf5fbc4-f0e8-4767-a2e6-ab2f419b6d51"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "TTHLdfSwYnqQMHlz",
+          "mode": "list",
+          "cachedResultName": "daily_quota",
+          "cachedResultUrl": "/projects/VDtJQrs6tFU2mr0A/datatables/TTHLdfSwYnqQMHlz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "date",
+              "keyValue": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b3a9ca35-736d-4b31-b632-63f06c939dfd",
+      "name": "GET - Daily Quota",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9e18e588-4e5d-4128-ac43-bac9a7f51c6b",
+              "leftValue": "={{ Number($json.used ?? 0) }}",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "944b740e-2ce9-4a80-b2fe-6a26259eaf08",
+      "name": "IF - Quota Available"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "TTHLdfSwYnqQMHlz",
+          "mode": "list",
+          "cachedResultName": "daily_quota",
+          "cachedResultUrl": "/projects/VDtJQrs6tFU2mr0A/datatables/TTHLdfSwYnqQMHlz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "date",
+              "keyValue": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "used": "={{ Number($json.used ?? 0) + 1 }}",
+            "date": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "used",
+              "displayName": "used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "697d041e-f4ec-44b1-ab20-ed23c37bb77a",
+      "name": "UPDATE - Daily Quota"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": false,\n  \"remaining\": 0,\n  \"message\": \"Das Tageslimit von 10 Anfragen wurde erreicht.\"\n}",
+        "options": {
+          "responseCode": 429
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        96
+      ],
+      "id": "592b9a53-af31-4a05-afea-c6d28bbf4ae5",
+      "name": "RESPONSE - Quota Exceeded"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1360,
+        -96
+      ],
+      "id": "aefd512a-c6a2-4687-9537-3aedd0919b89",
+      "name": "RESPONSE - AI Result"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\nAnalyze this form submission and determine if it requires attention.\n\nIMPORTANT REQUESTS include:\n- Action items or deadlines\n- Payment due dates\n- Registration deadlines\n- Urgent requests\n- Meeting requests\n- Important announcements\n\nFor important requests, provide a summary with deadlines and action items.\n\nFor unimportant requests, set isImportant to false.\n\nForm submission:\nName: {{ $('POST - Contact Webhook').item.json.body.name }}\nEmail: {{ $('POST - Contact Webhook').item.json.body.email }}\nSubject: {{ $('POST - Contact Webhook').item.json.body.subject }}\nRequest: {{ $('POST - Contact Webhook').item.json.body.request }}\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        992,
+        -96
+      ],
+      "id": "c0a6890d-5d51-4d52-b207-af3856ea59c8",
+      "name": "AI - Analyze Request",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        992,
+        128
+      ],
+      "id": "0a0c9509-22ae-46cf-82be-bfc76945db36",
+      "name": "Gemini - Flash Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "INUSmiHCHFixNn1r",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "quota",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -288
+      ],
+      "id": "27f6f636-65f2-4e33-acd6-2f5d2718f7c2",
+      "name": "GET - Quota Webhook",
+      "webhookId": "94ac226a-1646-44b9-8abc-7458f72b07fa"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "TTHLdfSwYnqQMHlz",
+          "mode": "list",
+          "cachedResultName": "daily_quota",
+          "cachedResultUrl": "/projects/VDtJQrs6tFU2mr0A/datatables/TTHLdfSwYnqQMHlz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "date",
+              "keyValue": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -288
+      ],
+      "id": "a92c7e31-58bc-4201-b4a4-d87a0f6a712a",
+      "name": "GET - Daily Quota1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f667448f-490e-4b1a-b426-9c0920d3cbd1",
+              "name": "limit",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "96f93cae-e269-46fa-9f7d-ffd6a5fed292",
+              "name": "used",
+              "value": "={{ $json.used ?? 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "90cba07c-57d6-4d7f-95d5-d07a786eccac",
+              "name": "remaining",
+              "value": "={{ 10 - ($json.used ?? 0) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -288
+      ],
+      "id": "68fcc0af-141b-47cd-931e-128091f4366a",
+      "name": "SET - Quota Response"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{\n  {\n    limit: $json.limit,\n    used: $json.used,\n    remaining: $json.remaining\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        -288
+      ],
+      "id": "57d00df2-2ea0-4f5c-bafc-da759314dd80",
+      "name": "RESPONSE - Quota"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "POST - Contact Webhook": {
+      "main": [
+        [
+          {
+            "node": "GET - Daily Quota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Daily Quota": {
+      "main": [
+        [
+          {
+            "node": "IF - Quota Available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Quota Available": {
+      "main": [
+        [
+          {
+            "node": "UPDATE - Daily Quota",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "RESPONSE - Quota Exceeded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UPDATE - Daily Quota": {
+      "main": [
+        [
+          {
+            "node": "AI - Analyze Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI - Analyze Request": {
+      "main": [
+        [
+          {
+            "node": "RESPONSE - AI Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Flash Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI - Analyze Request",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Quota Webhook": {
+      "main": [
+        [
+          {
+            "node": "GET - Daily Quota1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Daily Quota1": {
+      "main": [
+        [
+          {
+            "node": "SET - Quota Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SET - Quota Response": {
+      "main": [
+        [
+          {
+            "node": "RESPONSE - Quota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2814c517-bcc2-4ff6-9f44-0d096c3498d0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e6a6ac654fa32fb96085ecc1237f4963d75b06b57f3756deb4c4eda936ca735f"
+  },
+  "nodeGroups": [],
+  "id": "5Jg0k3DBsxpOyDMi",
+  "tags": []
+}
