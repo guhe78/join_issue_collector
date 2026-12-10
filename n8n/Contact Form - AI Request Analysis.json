@@ -33,7 +33,7 @@
           "conditions": [
             {
               "keyName": "date",
-              "keyValue": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+              "keyValue": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
             }
           ]
         }
@@ -96,7 +96,7 @@
           "conditions": [
             {
               "keyName": "date",
-              "keyValue": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+              "keyValue": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
             }
           ]
         },
@@ -104,7 +104,7 @@
           "mappingMode": "defineBelow",
           "value": {
             "used": "={{ Number($json.used ?? 0) + 1 }}",
-            "date": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+            "date": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -154,8 +154,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        672,
-        96
+        816,
+        240
       ],
       "id": "592b9a53-af31-4a05-afea-c6d28bbf4ae5",
       "name": "RESPONSE - Quota Exceeded"
@@ -305,6 +305,30 @@
       ],
       "id": "57d00df2-2ea0-4f5c-bafc-da759314dd80",
       "name": "RESPONSE - Quota"
+    },
+    {
+      "parameters": {
+        "fromEmail": "add_task@join.guenter-heldt.de",
+        "toEmail": "add_task@join.guenter-heldt.de",
+        "subject": "New Task Join Issue Collector",
+        "html": "=<h2>Neue Anfrage über das Kontaktformular</h2>\n\n<p><strong>Name:</strong> {{ $('POST - Contact Webhook').item.json.body.name }}</p>\n<p><strong>E-Mail:</strong> {{ $('POST - Contact Webhook').item.json.body.email }}</p>\n<p><strong>Betreff:</strong> {{ $('POST - Contact Webhook').item.json.body.subject }}</p>\n\n<h3>Nachricht</h3>\n<p>{{ $('POST - Contact Webhook').item.json.body.request }}</p>\n\n<hr>\n<p><em>Das Tageslimit für die KI-Verarbeitung wurde erreicht.\nDiese Anfrage wurde deshalb per E-Mail weitergeleitet.</em></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        80
+      ],
+      "id": "0c524209-1c97-401b-8366-a33642510e20",
+      "name": "Send an Email",
+      "webhookId": "df000462-caee-4584-8556-5748b239a720",
+      "credentials": {
+        "smtp": {
+          "id": "xLznmo0cDgmnoC18",
+          "name": "SMTP account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -342,7 +366,7 @@
         ],
         [
           {
-            "node": "RESPONSE - Quota Exceeded",
+            "node": "Send an Email",
             "type": "main",
             "index": 0
           }
@@ -414,6 +438,22 @@
           }
         ]
       ]
+    },
+    "RESPONSE - Quota Exceeded": {
+      "main": [
+        []
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "RESPONSE - Quota Exceeded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -421,7 +461,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "2814c517-bcc2-4ff6-9f44-0d096c3498d0",
+  "versionId": "b988b154-f6dc-405a-aeee-5971af5df4e7",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e6a6ac654fa32fb96085ecc1237f4963d75b06b57f3756deb4c4eda936ca735f"
