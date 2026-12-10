@@ -17,4 +17,4 @@ Thumbs.db
 .vscode/
 
 # URL-related files
-config.example.js
+config.js
