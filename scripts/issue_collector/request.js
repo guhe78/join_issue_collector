@@ -5,7 +5,7 @@ document.getElementById("request-form").addEventListener("submit", async functio
   const data = Object.fromEntries(formData.entries());
 
   try {
-    const response = await fetch("http://192.168.178.54:5678/webhook-test/join_issue", {
+    const response = await fetch(CONFIG.WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
