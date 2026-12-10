@@ -70,6 +70,38 @@
   align-self: flex-end;
 }
 
+.submit-btn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.request-status {
+  display: none;
+  width: 422px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.request-status.success,
+.request-status.error {
+  display: block;
+}
+
+.request-status.success {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.request-status.error {
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
 .input-icon {
   position: absolute;
   right: 16px;

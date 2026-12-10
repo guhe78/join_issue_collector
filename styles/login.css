@@ -175,7 +175,7 @@ form {
 
   gap: 30px;
   font-size: 14px;
-  /* color: #888; */
+  z-index: 999;
 }
 
 .footer-links a:hover {
