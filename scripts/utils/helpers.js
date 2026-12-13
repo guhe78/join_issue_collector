@@ -51,7 +51,7 @@ function getUserData() {
       name: data.firstName + " " + data.lastName,
     };
   } else if (data.isGuest === true) {
-    return { initials: "G", name: "Guest" };
+    return { initials: "G", name: "Guest", isGuest: true };
   }
 }
 

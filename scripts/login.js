@@ -11,8 +11,8 @@ DOM.formLoginEl.addEventListener("submit", async (event) => {
   await userLogin(event);
 });
 DOM.loginGuestButtonEl.addEventListener("click", () => {
-  window.location.href = "login.html";
   loginGuest();
+  window.location.href = "../pages/summary.html";
 });
 
 /**
@@ -31,7 +31,7 @@ async function userLogin(event) {
     return;
   }
   persistUser(user);
-  window.location.href = "./pages/summary.html";
+  window.location.href = "../pages/summary.html";
 }
 
 /**
