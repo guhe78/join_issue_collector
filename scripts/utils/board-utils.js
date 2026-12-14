@@ -193,3 +193,43 @@ function generateDetailedSubtasksHtml(firebaseKey, subtasks) {
   }
   return html;
 }
+
+/**
+ * Renders tasks with the triage status into the Triage board column.
+ * @returns {void}
+ */
+function updateTriageColumn() {
+  const container = document.getElementById("triage");
+  if (!container) return;
+
+  const triageTasks = filterTasksByStatus(currentTasks, "triage");
+  container.innerHTML = "";
+
+  if (triageTasks.length === 0) {
+    container.innerHTML = nothingToDoTemplate();
+    return;
+  }
+
+  for (let i = 0; i < triageTasks.length; i++) {
+    const taskData = prepareTaskData(triageTasks[i]);
+    container.innerHTML += TaskBoardTemplate(taskData);
+  }
+}
+
+/**
+ * Extends the existing board refresh with the Triage column.
+ * @returns {void}
+ */
+function initTriageBoardIntegration() {
+  if (typeof updateBoard !== "function" || updateBoard.triageIntegrated) return;
+
+  const originalUpdateBoard = updateBoard;
+  const extendedUpdateBoard = function () {
+    originalUpdateBoard();
+    updateTriageColumn();
+  };
+  extendedUpdateBoard.triageIntegrated = true;
+  updateBoard = extendedUpdateBoard;
+}
+
+document.addEventListener("DOMContentLoaded", initTriageBoardIntegration);

@@ -175,6 +175,30 @@
           </div>
         </div>
         <div class="board-content" id="boardContent">
+          <section class="triage-column">
+            <div class="board-header column-header">
+              <h2 class="column-title">Triage</h2>
+              <button
+                class="add-new-task-button"
+                onclick="openAddTaskModal('triage')"
+              >
+                <img
+                  src="../assets/imgs/plus-symbol.svg"
+                  alt="add new task to Triage column"
+                />
+              </button>
+            </div>
+            <div
+              id="triage"
+              class="triage-content"
+              ondrop="moveTo('triage')"
+              ondragleave="highlight('triage', false)"
+              ondragover="
+                dragover(event);
+                highlight('triage', true);
+              "
+            ></div>
+          </section>
           <section class="to-do-column">
             <div class="board-header column-header">
               <h2 class="column-title">To Do</h2>

@@ -96,6 +96,7 @@
 
 .done-content,
 .review-content,
+.triage-content,
 .to-do-content,
 .in-progress-content {
   display: flex;
@@ -198,6 +199,7 @@
   .to-do-content,
   .in-progress-content,
   .review-content,
+  .triage-content,
   .done-content {
     flex-direction: row;
     overflow-x: auto;
@@ -217,6 +219,7 @@
 
   .done-content,
   .review-content,
+  .triage-content,
   .to-do-content,
   .in-progress-content {
     padding-left: 0;
