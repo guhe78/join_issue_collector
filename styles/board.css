@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  padding: 48px;
+  padding: 24px;
 }
 
 .board-header,
@@ -11,6 +11,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.board-header {
+  padding: 32px;
 }
 
 .board-header-right {
