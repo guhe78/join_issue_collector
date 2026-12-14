@@ -10,10 +10,7 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [
-        0,
-        0
-      ],
+      "position": [0, 0],
       "id": "8eef13a9-b5de-46bf-b6d7-8499ba7cd46d",
       "name": "POST - Contact Webhook",
       "webhookId": "caf5fbc4-f0e8-4767-a2e6-ab2f419b6d51"
@@ -40,10 +37,7 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [
-        224,
-        0
-      ],
+      "position": [224, 0],
       "id": "b3a9ca35-736d-4b31-b632-63f06c939dfd",
       "name": "GET - Daily Quota",
       "alwaysOutputData": true
@@ -74,10 +68,7 @@
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
-      "position": [
-        448,
-        0
-      ],
+      "position": [448, 0],
       "id": "944b740e-2ce9-4a80-b2fe-6a26259eaf08",
       "name": "IF - Quota Available"
     },
@@ -136,10 +127,7 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [
-        672,
-        -96
-      ],
+      "position": [672, -96],
       "id": "697d041e-f4ec-44b1-ab20-ed23c37bb77a",
       "name": "UPDATE - Daily Quota"
     },
@@ -153,38 +141,19 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [
-        816,
-        240
-      ],
+      "position": [816, 240],
       "id": "592b9a53-af31-4a05-afea-c6d28bbf4ae5",
       "name": "RESPONSE - Quota Exceeded"
     },
     {
       "parameters": {
-        "options": {}
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        1360,
-        -96
-      ],
-      "id": "aefd512a-c6a2-4687-9537-3aedd0919b89",
-      "name": "RESPONSE - AI Result"
-    },
-    {
-      "parameters": {
         "promptType": "define",
-        "text": "=\nAnalyze this form submission and determine if it requires attention.\n\nIMPORTANT REQUESTS include:\n- Action items or deadlines\n- Payment due dates\n- Registration deadlines\n- Urgent requests\n- Meeting requests\n- Important announcements\n\nFor important requests, provide a summary with deadlines and action items.\n\nFor unimportant requests, set isImportant to false.\n\nForm submission:\nName: {{ $('POST - Contact Webhook').item.json.body.name }}\nEmail: {{ $('POST - Contact Webhook').item.json.body.email }}\nSubject: {{ $('POST - Contact Webhook').item.json.body.subject }}\nRequest: {{ $('POST - Contact Webhook').item.json.body.request }}\n",
+        "text": "=\nAnalyze this form submission and determine if it requires attention.\n\nIMPORTANT REQUESTS include:\n- Action items or deadlines\n- Payment due dates\n- Registration deadlines\n- Urgent requests\n- Meeting requests\n- Important announcements\n\nFor important requests, provide a summary with deadlines and action items.\n\nFor unimportant requests, set isImportant to false.\n\nErstelle für diese Stakeholder-Anfrage einen Task.\n\nGib ausschließlich gültiges JSON zurück:\n\n{\n  \"title\": \"Kurzer, aussagekräftiger Titel\",\n  \"description\": \"Ausführliche Beschreibung der Anfrage\",\n  \"category\": \"Technical Task oder User Story\",\n  \"priority\": \"low, medium oder urgent\",\n  \"due_date\": \"YYYY-MM-DD\"\n}\n\nForm submission:\nName: {{ $('POST - Contact Webhook').item.json.body.name }}\nEmail: {{ $('POST - Contact Webhook').item.json.body.email }}\nSubject: {{ $('POST - Contact Webhook').item.json.body.subject }}\nRequest: {{ $('POST - Contact Webhook').item.json.body.request }}\n",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        992,
-        -96
-      ],
+      "position": [992, -96],
       "id": "c0a6890d-5d51-4d52-b207-af3856ea59c8",
       "name": "AI - Analyze Request",
       "retryOnFail": true,
@@ -197,10 +166,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
-      "position": [
-        992,
-        128
-      ],
+      "position": [992, 128],
       "id": "0a0c9509-22ae-46cf-82be-bfc76945db36",
       "name": "Gemini - Flash Model",
       "credentials": {
@@ -218,10 +184,7 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [
-        0,
-        -288
-      ],
+      "position": [0, -288],
       "id": "27f6f636-65f2-4e33-acd6-2f5d2718f7c2",
       "name": "GET - Quota Webhook",
       "webhookId": "94ac226a-1646-44b9-8abc-7458f72b07fa"
@@ -248,10 +211,7 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [
-        224,
-        -288
-      ],
+      "position": [224, -288],
       "id": "a92c7e31-58bc-4201-b4a4-d87a0f6a712a",
       "name": "GET - Daily Quota1",
       "alwaysOutputData": true
@@ -284,10 +244,7 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [
-        448,
-        -288
-      ],
+      "position": [448, -288],
       "id": "68fcc0af-141b-47cd-931e-128091f4366a",
       "name": "SET - Quota Response"
     },
@@ -299,10 +256,7 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [
-        672,
-        -288
-      ],
+      "position": [672, -288],
       "id": "57d00df2-2ea0-4f5c-bafc-da759314dd80",
       "name": "RESPONSE - Quota"
     },
@@ -316,10 +270,7 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [
-        672,
-        80
-      ],
+      "position": [672, 80],
       "id": "0c524209-1c97-401b-8366-a33642510e20",
       "name": "Send an Email",
       "webhookId": "df000462-caee-4584-8556-5748b239a720",
@@ -329,6 +280,31 @@
           "name": "SMTP account"
         }
       }
+    },
+    {
+      "parameters": {
+        "jsCode": "const webhook = $('POST - Contact Webhook').first().json.body;\nconst ai = $json.output ?? $json.text ?? {};\n\nfunction toObject(value) {\n  if (typeof value !== 'object' || value === null) return {};\n  return value;\n}\n\nconst aiData = toObject(ai);\n\nconst validPriorities = ['low', 'medium', 'urgent'];\nconst priority = validPriorities.includes(aiData.priority)\n  ? aiData.priority\n  : 'medium';\n\nconst validCategories = ['Technical Task', 'User Story'];\nconst category = validCategories.includes(aiData.category)\n  ? aiData.category\n  : 'Technical Task';\n\nreturn [{\n  json: {\n    assigned_to: {},\n    author_id: 'n8n',\n    category,\n    created_at: new Date().toISOString(),\n    description: aiData.description || webhook.request || '',\n    due_date: aiData.due_date || new Date().toISOString().slice(0, 10),\n    priority,\n    status: 'triage',\n    subtasks: {},\n    title: aiData.title || webhook.subject || 'Stakeholder-Anfrage'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1328, -96],
+      "id": "7ab27951-4d83-4fd5-af0b-68baa9194608",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://join-2cf9e-default-rtdb.europe-west1.firebasedatabase.app/tasks.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    assigned_to: {},\n    author_id: \"n8n\",\n    category: $json.category,\n    created_at: $json.created_at,\n    description: $json.description,\n    due_date: $json.due_date,\n    priority: $json.priority,\n    status: \"triage\",\n    subtasks: {},\n    title: $json.title\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1568, -96],
+      "id": "64f63afc-3830-4b00-83dc-55350eec854d",
+      "name": "HTTP Request"
     }
   ],
   "pinData": {},
@@ -388,7 +364,7 @@
       "main": [
         [
           {
-            "node": "RESPONSE - AI Result",
+            "node": "Code in JavaScript",
             "type": "main",
             "index": 0
           }
@@ -440,15 +416,24 @@
       ]
     },
     "RESPONSE - Quota Exceeded": {
-      "main": [
-        []
-      ]
+      "main": [[]]
     },
     "Send an Email": {
       "main": [
         [
           {
             "node": "RESPONSE - Quota Exceeded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
             "type": "main",
             "index": 0
           }
@@ -461,7 +446,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "b988b154-f6dc-405a-aeee-5971af5df4e7",
+  "versionId": "ea9cde61-1bfd-433e-a865-96d2a8410893",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e6a6ac654fa32fb96085ecc1237f4963d75b06b57f3756deb4c4eda936ca735f"
