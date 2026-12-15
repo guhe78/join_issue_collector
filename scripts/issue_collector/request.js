@@ -1,3 +1,42 @@
+const emailInput = document.getElementById("email");
+const emailError = document.getElementById("email-error");
+
+function updateFieldValidation(input, error, message) {
+  const valid = input.validity.valid;
+
+  input.classList.toggle("input-error", !valid);
+  input.setAttribute("aria-invalid", String(!valid));
+  error.hidden = valid;
+  error.textContent = valid ? "" : message;
+}
+
+function validateRequestEmail() {
+  updateFieldValidation(emailInput, emailError, "Bitte eine gültige E-Mail-Adresse eingeben.");
+}
+
+emailInput.addEventListener("blur", validateRequestEmail);
+emailInput.addEventListener("input", () => {
+  if (emailInput.getAttribute("aria-invalid") === "true") {
+    validateRequestEmail();
+  }
+});
+
+[
+  ["name", "Bitte einen Namen eingeben."],
+  ["subject", "Bitte einen Betreff eingeben."],
+  ["request", "Bitte eine Anfrage eingeben."],
+].forEach(([id, message]) => {
+  const input = document.getElementById(id);
+  const error = document.getElementById(`${id}-error`);
+  const validate = () => updateFieldValidation(input, error, message);
+
+  input.addEventListener("blur", validate);
+  input.addEventListener("invalid", validate);
+  input.addEventListener("input", () => {
+    if (input.getAttribute("aria-invalid") === "true") validate();
+  });
+});
+
 document.getElementById("request-form").addEventListener("submit", async function (e) {
   e.preventDefault();
   const form = e.target;
@@ -5,6 +44,15 @@ document.getElementById("request-form").addEventListener("submit", async functio
   const data = Object.fromEntries(formData.entries());
   const submitButton = form.querySelector(".submit-btn");
   const status = document.getElementById("request-status");
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  data.email = data.email.trim();
+
+  if (!emailPattern.test(data.email)) {
+    status.textContent = "Bitte eine gültige E-Mail-Adresse eingeben.";
+    status.className = "request-status error";
+    return;
+  }
 
   try {
     submitButton.disabled = true;

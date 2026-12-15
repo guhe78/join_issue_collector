@@ -40,16 +40,18 @@ function validateEmail() {
   const email = DOM.contactEmailEl.value.trim();
 
   if (email.length === 0) {
+    DOM.contactEmailEl.classList.add("input-error");
     DOM.warningMessageEmailEl.textContent = "Email required";
     return false;
   }
 
   if (!checkEmail(email)) {
-    DOM.warningMessageEmailEl.textContent =
-      "Please enter a valid email address";
+    DOM.contactEmailEl.classList.add("input-error");
+    DOM.warningMessageEmailEl.textContent = "Please enter a valid email address";
     return false;
   }
 
+  DOM.contactEmailEl.classList.remove("input-error");
   DOM.warningMessageEmailEl.textContent = "";
   return true;
 }

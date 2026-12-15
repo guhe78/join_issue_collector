@@ -3,7 +3,7 @@
  * Attaches input event listeners to the name, email, and phone fields.
  */
 function initEvents() {
-  DOM.contactNameEl.addEventListener("input", validateName);
-  DOM.contactEmailEl.addEventListener("input", validateEmail);
-  DOM.contactPhoneEl.addEventListener("input", validatePhone);
+  DOM.contactNameEl.addEventListener("blur", validateName);
+  DOM.contactEmailEl.addEventListener("blur", validateEmail);
+  DOM.contactPhoneEl.addEventListener("blur", validatePhone);
 }
