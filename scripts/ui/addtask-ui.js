@@ -178,10 +178,15 @@ function createTaskObject(status = "todo") {
  * @returns {Object} The complete task object with all properties.
  */
 function returnTaskObject(titleInput, descInput, categoryLabel, status) {
+  const user = getUserData();
+  if (!user) throw new Error("Cannot create task without a user session");
+
   return {
     assigned_to: getAssignedContacts(),
     author_id: "user_1",
     category: categoryLabel,
+    creator: user.isGuest ? "extern" : "member",
+    creator_name: user.isGuest ? "Gast" : user.name,
     created_at: new Date().toISOString(),
     description: descInput.value,
     due_date: getDueDateValue(),

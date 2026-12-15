@@ -228,6 +228,25 @@
   padding-right: 24px;
 }
 
+.detail-info-creator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 20px;
+}
+
+.detail-info-creator img {
+  width: 25px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.creator-email-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .detail-info-due-date {
   display: flex;
   gap: 25px;

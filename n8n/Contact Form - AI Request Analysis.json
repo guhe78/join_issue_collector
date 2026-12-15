@@ -336,7 +336,7 @@
         "url": "https://join-2cf9e-default-rtdb.europe-west1.firebasedatabase.app/tasks.json",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{\n  {\n    assigned_to: {},\n    author_id: \"n8n\",\n    category: $json.category,\n    created_at: $json.created_at,\n    description: $json.description,\n    due_date: $json.due_date,\n    priority: $json.priority,\n    status: \"triage\",\n    subtasks: {},\n    title: $json.title\n  }\n}}",
+        "jsonBody": "={{\n  {\n    assigned_to: {},\n    author_id: \"n8n\",\n    category: $json.category,\n    creator_name: $('POST - Contact Webhook').first().json.body.name,\n    creator_email: $('POST - Contact Webhook').first().json.body.email,\n    created_at: $json.created_at,\n    description: $json.description,\n    due_date: $json.due_date,\n    priority: $json.priority,\n    status: \"triage\",\n    subtasks: {},\n    title: $json.title\n  }\n}}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",

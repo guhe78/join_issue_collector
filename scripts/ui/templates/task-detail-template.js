@@ -6,6 +6,9 @@
  * @param {string} task.title - Task title.
  * @param {string} task.description - Task description.
  * @param {string} task.priority - Task priority key.
+ * @param {string} [task.creator] - Creator type, either member or extern.
+ * @param {string} [task.creator_name] - Name of the task creator, if available.
+ * @param {string} [task.creator_email] - Stakeholder email, if available.
  * @param {Object} [task.assigned_to] - Assigned contact IDs.
  * @param {Object} [task.subtasks] - Subtask object map.
  * @param {string} categoryClass - CSS class derived from the task category.
@@ -22,6 +25,10 @@ function dialogTemplate(task, categoryClass) {
           <div class="detail-scroll-content">
           <h1 class="detail-title">${task.title}</h1>
           <p class="detail-description">${task.description}</p>
+          <div class="detail-info-creator">
+            <span class="detail-label">Creator:</span>
+            ${creatorDetailsTemplate(task)}
+          </div>
           <div class="detail-info-due-date">
             <span class="detail-label">Due date:</span>
             <span>${reformatDate(task)}</span>
@@ -56,4 +63,26 @@ function dialogTemplate(task, categoryClass) {
             </button>
           </div>
         </div>`;
+}
+
+function creatorDetailsTemplate(task) {
+  const name = document.createElement("span");
+  name.textContent = task.creator_name || "Unknown";
+
+  if (task.creator === "member") {
+    return `${name.outerHTML}
+      <img src="../assets/imgs/member.png" alt="" />
+      <span>Member</span>`;
+  }
+  if (task.creator === "extern" || task.author_id === "n8n") {
+    const email = typeof task.creator_email === "string" ? task.creator_email.trim() : "";
+    const emailLink = task.author_id === "n8n" && email
+      ? `<a class="action-btn creator-email-link" href="mailto:${encodeURIComponent(email).replace("%40", "@")}">
+          <img src="../assets/imgs/attach_email.png" alt="" />E-mail
+        </a>`
+      : "";
+    return `<img src="../assets/imgs/extern.png" alt="" />
+      <span>Extern</span>${task.creator_name || task.author_id === "n8n" ? name.outerHTML : ""}${emailLink}`;
+  }
+  return "<span>Unknown</span>";
 }
