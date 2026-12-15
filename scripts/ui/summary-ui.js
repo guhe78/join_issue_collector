@@ -1,12 +1,26 @@
 /**
- * Updates the user interface with the user's profile information and a greeting message. This function retrieves the user data using the `getUserData` function, which likely returns an object containing the user's name and initials. It then updates the DOM elements with the user's initials, name, and a greeting message based on the current time of day. The greeting message is generated using the `getGreeting` function, which returns a different message depending on whether it's morning, afternoon, or evening. This function ensures that the summary page displays personalized information for the user.
+ * Updates the user's profile and greeting.
  * @returns {void}
  */
 function updateUserUI() {
   const user = getUserData();
   renderLoginInitials();
-  document.getElementById("user-name").innerHTML = user.name;
-  document.querySelector(".welcome-section h2").textContent = getGreeting();
+  document.getElementById("user-name").textContent = user.isGuest ? "" : user.name;
+  document.querySelector(".welcome-section h2").textContent =
+    user.isGuest ? "Good morning" : "Good morning,";
+}
+
+function initWelcome() {
+  if (!window.matchMedia("(max-width: 1100px)").matches) return;
+
+  const section = document.querySelector(".summary-section");
+  section.classList.add("welcome-splash");
+  setTimeout(() => {
+    section.classList.add("welcome-fading");
+    setTimeout(() => {
+      section.classList.remove("welcome-splash", "welcome-fading");
+    }, 500);
+  }, 2000);
 }
 
 /**
@@ -48,103 +62,6 @@ function updateUrgentDeadline() {
     return;
   }
   urgentDateEl.textContent = formatDate(mostUrgent.due_date);
-}
-
-/**
- * Starts the splash animation by showing the welcome section and then hiding it after a delay.
- * @returns {void}
- */
-function startSplash() {
-  if (splashRunning) return;
-  const { welcome, summary } = getWelcomeElements();
-  if (!welcome || !summary) return;
-  splashRunning = true;
-  runSplashAnimation(welcome, summary);
-  console.log("Splash gestartet");
-}
-
-/**
- * Runs the splash animation by showing the welcome section and then hiding it after a delay.
- * @param {HTMLElement} welcome - The welcome section element.
- * @param {HTMLElement} summary - The summary section element.
- */
-function runSplashAnimation(welcome, summary) {
-  showWelcome(welcome, summary);
-  setTimeout(() => {
-    hideWelcome(welcome, summary);
-  }, 1600);
-}
-
-/**
- * Initializes the welcome screen by hiding the welcome section and showing the summary section. This function is called on page load to ensure that the summary screen is displayed by default, and the welcome screen is only shown during the splash animation on mobile devices.
- * @returns {void}
- */
-function initWelcome() {
-  startSplash();
-  setTimeout(() => {
-    window.addEventListener("resize", handleResize);
-  }, 100);
-}
-
-/**
- * Shows the welcome section and hides the summary section. This function is called at the start of the splash animation to display the welcome screen.
- * @param {HTMLElement} welcome - The welcome section element.
- * @param {HTMLElement} summary - The summary section element.
- */
-function showWelcome(welcome, summary) {
-  summary.style.opacity = "0";
-  welcome.style.display = "flex";
-  welcome.style.opacity = "1";
-}
-
-/**
- * Hides the welcome section and shows the summary section. This function is called after the splash animation completes to transition from the welcome screen to the summary screen.
- * @param {HTMLElement} welcome - The welcome section element.
- * @param {HTMLElement} summary - The summary section element.
- */
-function hideWelcome(welcome, summary) {
-  welcome.style.opacity = "0";
-  summary.style.opacity = "1";
-  setTimeout(() => {
-    welcome.style.display = "none";
-    splashRunning = false;
-  }, 500);
-}
-
-/**
- * Resets the welcome screen by hiding the welcome section and showing the summary section. This function is called when the user resizes the window from mobile to desktop view to ensure that the appropriate UI is displayed for the current screen size.
- * @returns {void}
- */
-function resetWelcome() {
-  const { welcome, summary } = getWelcomeElements();
-  if (!welcome || !summary) return;
-  welcome.style.display = "";
-  welcome.style.opacity = "";
-  summary.style.opacity = "";
-}
-
-/**
- * Handles the window resize event to determine if the view has switched between mobile and desktop. If the view has switched to mobile, it starts the splash animation. If it has switched to desktop, it resets the welcome screen. This function ensures that the appropriate UI is displayed based on the current screen size.
- * @returns {void}
- */
-function handleResize() {
-  const nowMobile = window.innerWidth <= 1100;
-  if (nowMobile === isMobile) return;
-
-  resetWelcome();
-  isMobile = nowMobile;
-  startSplash();
-}
-
-/**
- * Returns a greeting message based on the current time of day.
- * @returns {string} The greeting message.
- */
-function getGreeting() {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning,";
-  if (hour < 18) return "Good afternoon,";
-  return "Good evening,";
 }
 
 /**

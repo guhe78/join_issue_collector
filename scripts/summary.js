@@ -1,15 +1,13 @@
-let isMobile = window.innerWidth <= 1100;
-let splashRunning = false;
-
 /**
- * Initializes the summary page by checking user authentication, fetching tasks, updating the summary, and setting up the welcome animation and UI.
+ * Initializes the summary page and its task statistics and user interface.
  */
 async function initSummary() {
   checkAuth();
+  if (!getUserData()) return;
+  updateUserUI();
+  initWelcome();
   await getTasks();
   updateSummary();
-  initWelcome();
-  updateUserUI();
   initCardLinks();
   setActiveLink();
 }
@@ -24,26 +22,4 @@ function updateSummary() {
   const summary = calculateSummary(tasks);
   updateDOM(summary);
   updateUrgentDeadline();
-}
-
-/**
- * Retrieves the welcome and summary elements from the DOM.
- * @returns {Object} An object containing the welcome and summary elements.
- */
-function getWelcomeElements() {
-  return {
-    welcome: document.querySelector(".welcome-section"),
-    summary: document.querySelector(".summary-container"),
-  };
-}
-
-/**
- * Initializes the welcome animation by showing the welcome section and then hiding it after a delay.
- * This function checks if the device is mobile and if the splash animation is not already running before starting the animation.
- * It adds a class to the body to activate the mobile welcome styles and then removes the class after a set timeout to hide the welcome section.
- * @returns {void}
- */
-function initWelcome() {
-  startSplash();
-  window.addEventListener("resize", handleResize);
 }
