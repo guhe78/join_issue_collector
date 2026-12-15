@@ -45,3 +45,5 @@ Die E-Mail-Automation ist eine Erweiterung des Projekts und muss eingerichtet we
 ## Starten
 
 Das Frontend besteht aus statischen HTML-, CSS- und JavaScript-Dateien. Oeffne das Projekt ueber einen lokalen Webserver, damit Seiten und Skripte korrekt geladen werden. Fuer die laufende Anwendung muessen ausserdem die benoetigten Backend-Konfigurationen eingerichtet sein.
+
+Die Anzeige der verfuegbaren KI-Anfragen verwendet den n8n-Webhook `quota` neben dem in `config.js` konfigurierten `join_issue`-Webhook. Den Workflow aus `n8n/Contact Form - AI Request Analysis.json` in n8n importieren und veroeffentlichen; fuer den dauerhaften Betrieb die Produktions-URL in `config.js` verwenden. Die Anzeige wird beim Oeffnen und danach alle 30 Sekunden aktualisiert.

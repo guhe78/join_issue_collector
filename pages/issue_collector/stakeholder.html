@@ -36,6 +36,8 @@
     <link rel="stylesheet" href="../../styles/issue_collector/stakeholder.css" />
 
     <script src="../../scripts/utils/helpers.js"></script>
+    <script src="../../config.js"></script>
+    <script src="../../scripts/issue_collector/stakeholder.js" defer></script>
   </head>
 
   <body class="central-body">
@@ -44,7 +46,7 @@
       <div class="stakeholder-card">
         <div class="header">
           <img class="back-arrow" src="../../assets/imgs/arrow-back-dark.png" alt="Back arrow" />
-          <p class="daily-request-limit"><b>0</b> of <b>10</b> requests used today</p>
+          <p class="daily-request-limit" id="daily-request-limit" role="status">Loading request usage...</p>
         </div>
         <div class="message-content">
           <h1>Welcome</h1>

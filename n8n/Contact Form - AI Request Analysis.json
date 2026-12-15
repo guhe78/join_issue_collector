@@ -10,7 +10,10 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "id": "8eef13a9-b5de-46bf-b6d7-8499ba7cd46d",
       "name": "POST - Contact Webhook",
       "webhookId": "caf5fbc4-f0e8-4767-a2e6-ab2f419b6d51"
@@ -37,7 +40,10 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [224, 0],
+      "position": [
+        224,
+        0
+      ],
       "id": "b3a9ca35-736d-4b31-b632-63f06c939dfd",
       "name": "GET - Daily Quota",
       "alwaysOutputData": true
@@ -68,7 +74,10 @@
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
-      "position": [448, 0],
+      "position": [
+        448,
+        0
+      ],
       "id": "944b740e-2ce9-4a80-b2fe-6a26259eaf08",
       "name": "IF - Quota Available"
     },
@@ -127,7 +136,10 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [672, -96],
+      "position": [
+        672,
+        -96
+      ],
       "id": "697d041e-f4ec-44b1-ab20-ed23c37bb77a",
       "name": "UPDATE - Daily Quota"
     },
@@ -141,19 +153,25 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [816, 240],
+      "position": [
+        816,
+        240
+      ],
       "id": "592b9a53-af31-4a05-afea-c6d28bbf4ae5",
       "name": "RESPONSE - Quota Exceeded"
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "=\nAnalyze this form submission and determine if it requires attention.\n\nIMPORTANT REQUESTS include:\n- Action items or deadlines\n- Payment due dates\n- Registration deadlines\n- Urgent requests\n- Meeting requests\n- Important announcements\n\nFor important requests, provide a summary with deadlines and action items.\n\nFor unimportant requests, set isImportant to false.\n\nErstelle für diese Stakeholder-Anfrage einen Task.\n\nGib ausschließlich gültiges JSON zurück:\n\n{\n  \"title\": \"Kurzer, aussagekräftiger Titel\",\n  \"description\": \"Ausführliche Beschreibung der Anfrage\",\n  \"category\": \"Technical Task oder User Story\",\n  \"priority\": \"low, medium oder urgent\",\n  \"due_date\": \"YYYY-MM-DD\"\n}\n\nForm submission:\nName: {{ $('POST - Contact Webhook').item.json.body.name }}\nEmail: {{ $('POST - Contact Webhook').item.json.body.email }}\nSubject: {{ $('POST - Contact Webhook').item.json.body.subject }}\nRequest: {{ $('POST - Contact Webhook').item.json.body.request }}\n",
+        "text": "=# Rolle und Aufgabe\n\nDu bist ein intelligenter Assistent zur Analyse von Stakeholder-Anfragen. Deine Aufgabe ist es, eingehende Kontaktformular-Anfragen zu analysieren, ihre Wichtigkeit einzuschätzen und daraus gegebenenfalls einen Task zu erstellen.\n\n## 1. Wichtigkeit der Anfrage erkennen\n\nAnalysiere den Betreff und den Inhalt der Anfrage.\n\n**WICHTIGE ANFRAGEN (isImportant = true):**\n\nEine Anfrage ist wichtig, wenn sie mindestens eines der folgenden Kriterien erfüllt:\n\n- Konkrete Aufgaben oder Handlungsaufforderungen enthält.\n- Deadlines oder verbindliche Abgabetermine nennt.\n- Zahlungsfristen oder offene Rechnungen betrifft.\n- Registrierungs- oder Anmeldefristen enthält.\n- Dringende Probleme oder kurzfristigen Handlungsbedarf beschreibt.\n- Besprechungen, Meetings oder Termine anfragt.\n- Wichtige Änderungen, Entscheidungen oder Ankündigungen enthält.\n- Eine konkrete Rückmeldung oder Entscheidung innerhalb eines bestimmten Zeitraums verlangt.\n\n**UNWICHTIGE ANFRAGEN (isImportant = false):**\n\n- Allgemeine Fragen ohne konkreten Handlungsbedarf.\n- Reine Informationsanfragen.\n- Unverbindliche Mitteilungen ohne erforderliche Reaktion.\n- Werbung, Spam oder irrelevante Nachrichten.\n\n## 2. Deadline und deutsche Datumsformate erkennen\n\nAnalysiere den gesamten Nachrichtentext einschließlich Betreff auf Datumsangaben und Fälligkeitstermine.\n\nDu musst deutsche Datumsformate zuverlässig erkennen und korrekt interpretieren.\n\n### Unterstützte Datumsformate\n\nInterpretiere Datumsangaben grundsätzlich nach deutscher Schreibweise (TT.MM.JJJJ).\n\nBeispiele:\n\n- 20.1.27 = 20. Januar 2027 = 2027-01-20\n- 20.01.27 = 20. Januar 2027 = 2027-01-20\n- 20.01.2027 = 20. Januar 2027 = 2027-01-20\n- 5.3.2027 = 5. März 2027 = 2027-03-05\n- 05.03.2027 = 5. März 2027 = 2027-03-05\n- 20/01/2027 = 20. Januar 2027 = 2027-01-20\n- 2027-01-20 = 20. Januar 2027\n\nBei zweistelligen Jahreszahlen interpretiere die Jahreszahl als 2000 bis 2099.\n\n### Deadline erkennen\n\nAchte besonders auf folgende Formulierungen:\n\n- „Deadline: 20.1.27“\n- „Bitte bis zum 20.1.27 erledigen.“\n- „Fertigstellung spätestens am 20.1.27.“\n- „Wir benötigen das Ergebnis bis 20. Januar 2027.“\n- „Abgabe am 20.01.2027.“\n- „Die Aufgabe muss bis dahin abgeschlossen sein.“\n\nUnterscheide zwischen:\n- Tatsächlicher Deadline (due_date)\n- Besprechungs- oder Veranstaltungstermin\n- Allgemeiner Datumsangabe ohne Fälligkeitsbezug\n\nNur die tatsächliche Deadline darf in due_date eingetragen werden.\n\n### Ausgabeformat\n\nDas erkannte Datum muss IMMER in folgendem Format ausgegeben werden:\n\nYYYY-MM-DD\n\nBeispiele:\n- 20.1.27 → 2027-01-20\n- 5.3.27 → 2027-03-05\n- 15.12.2026 → 2026-12-15\n\n### Wichtige Regeln\n\n- Verwende ausschließlich das ISO-Datumsformat YYYY-MM-DD.\n- Verwende keine deutsche Schreibweise im JSON-Ausgabefeld.\n- Prüfe, ob das erkannte Datum ein gültiges Kalenderdatum ist.\n- Erfinde keine Deadlines.\n- Wenn keine eindeutige Deadline vorhanden ist, gib einen leeren String zurück.\n- Wenn eine Deadline in der Vergangenheit liegt, übernimm trotzdem das tatsächliche Datum.\n\nAktuelles Datum: {{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}\n\nKRITISCHE REGEL:\nDas aktuelle Datum darf NIEMALS als Ersatz für eine fehlende Deadline verwendet werden.\n\nWenn in der Anfrage beispielsweise steht:\n\"Bitte bis zum 20.1.27 erledigen.\"\n\nMUSS due_date den Wert \"2027-01-20\" enthalten.\n\nWenn keine Deadline erkannt wird, MUSS due_date ein leerer String sein.\n\nDas aktuelle Datum dient ausschließlich zur Berechnung der Priority und zur Interpretation relativer Datumsangaben.\n\n## 3. Priority bestimmen\n\nDie Priority MUSS immer gesetzt werden.\n\nVerwende ausschließlich folgende Werte:\n- high\n- middle\n- low\n\nBestimme die Priority anhand der verbleibenden Zeit bis zur Deadline.\n\n**Feste Prioritätsregeln:**\n\n- HIGH: Die Deadline liegt innerhalb der nächsten 7 Tage oder weniger.\n- MIDDLE: Die Deadline liegt in 8 bis einschließlich 30 Tagen.\n- LOW: Die Deadline liegt mehr als 30 Tage in der Zukunft.\n- Wenn keine Deadline vorhanden ist, setze die Priority standardmäßig auf LOW.\n\n**Zusätzliche Dringlichkeitsregeln:**\n\nAnalysiere zusätzlich die Formulierungen in der Anfrage.\n\nBeispiele für hohe Dringlichkeit:\n- dringend\n- sofort erforderlich\n- unverzüglich\n- ASAP\n- akuter Handlungsbedarf\n- kritisches Problem\n- höchste Priorität\n\nWenn solche Formulierungen eindeutig einen dringenden Handlungsbedarf beschreiben, setze die Priority auf HIGH, auch wenn keine Deadline genannt wurde.\n\nWenn eine Deadline bereits überschritten ist, setze die Priority ebenfalls auf HIGH.\n\n**Wichtig:**\nDie zeitliche Berechnung der Deadline hat Vorrang vor allgemeinen Formulierungen zur Priorität. Eine ausdrücklich dringende Anfrage darf jedoch immer auf HIGH hochgestuft werden.\n\nErfinde keine Priorität aufgrund von Vermutungen. Wenn keine Deadline und keine eindeutige Dringlichkeit vorhanden ist, verwende LOW.\n\n## 4. Task erstellen\n\nErstelle für jede wichtige Anfrage einen aussagekräftigen Task.\n\n**title:**\nKurzer, präziser Titel, der die eigentliche Aufgabe beschreibt.\n\n**description:**\nAusführliche Zusammenfassung der Anfrage.\nBeschreibe:\n- Was angefragt wird.\n- Welche Handlung erforderlich ist.\n- Welche wichtigen Informationen berücksichtigt werden müssen.\n- Welche Deadline gegebenenfalls einzuhalten ist.\n\nErfinde keine zusätzlichen Anforderungen.\n\n**category:**\nWähle ausschließlich zwischen:\n- Technical Task: Technische Probleme, Fehlerbehebungen, Programmierung, Systemänderungen oder technische Anforderungen.\n- User Story: Funktionale Anforderungen, neue Features, Benutzerwünsche oder Verbesserungen aus Anwendersicht.\n\n**priority:**\nWähle ausschließlich:\n- low\n- medium\n- urgent\n\n**due_date:**\nFormat: YYYY-MM-DD\n\nWenn keine eindeutige Deadline vorhanden ist, verwende einen leeren String.\n\n## 5. Ausgabeformat\n\nGib ausschließlich gültiges JSON zurück. Keine Markdown-Codeblöcke, keine zusätzlichen Erklärungen und keinen Text außerhalb des JSON.\n\nVerwende exakt folgende Struktur:\n\n{\n  \"isImportant\": true,\n  \"title\": \"Kurzer, aussagekräftiger Titel\",\n  \"description\": \"Ausführliche Beschreibung der Anfrage\",\n  \"category\": \"Technical Task oder User Story\",\n  \"priority\": \"high, middle oder low\",\n  \"due_date\": \"YYYY-MM-DD\"\n}\n\nWenn die Anfrage unwichtig ist, setze isImportant auf false.\n\nAuch bei unwichtigen Anfragen muss das JSON-Format eingehalten werden. Verwende in diesem Fall einen leeren String für die übrigen Felder.\n\n## 6. Eingehende Stakeholder-Anfrage\n\nName: {{ $('POST - Contact Webhook').item.json.body.name }}\n\nEmail: {{ $('POST - Contact Webhook').item.json.body.email }}\n\nSubject: {{ $('POST - Contact Webhook').item.json.body.subject }}\n\nRequest: {{ $('POST - Contact Webhook').item.json.body.request }}",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [992, -96],
+      "position": [
+        992,
+        -96
+      ],
       "id": "c0a6890d-5d51-4d52-b207-af3856ea59c8",
       "name": "AI - Analyze Request",
       "retryOnFail": true,
@@ -161,12 +179,15 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-3.5-flash",
+        "modelName": "models/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
-      "position": [992, 128],
+      "position": [
+        992,
+        128
+      ],
       "id": "0a0c9509-22ae-46cf-82be-bfc76945db36",
       "name": "Gemini - Flash Model",
       "credentials": {
@@ -184,7 +205,10 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [0, -288],
+      "position": [
+        0,
+        -288
+      ],
       "id": "27f6f636-65f2-4e33-acd6-2f5d2718f7c2",
       "name": "GET - Quota Webhook",
       "webhookId": "94ac226a-1646-44b9-8abc-7458f72b07fa"
@@ -204,14 +228,17 @@
           "conditions": [
             {
               "keyName": "date",
-              "keyValue": "={{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}"
+              "keyValue": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
             }
           ]
         }
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [224, -288],
+      "position": [
+        224,
+        -288
+      ],
       "id": "a92c7e31-58bc-4201-b4a4-d87a0f6a712a",
       "name": "GET - Daily Quota1",
       "alwaysOutputData": true
@@ -244,7 +271,10 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [448, -288],
+      "position": [
+        448,
+        -288
+      ],
       "id": "68fcc0af-141b-47cd-931e-128091f4366a",
       "name": "SET - Quota Response"
     },
@@ -256,7 +286,10 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [672, -288],
+      "position": [
+        672,
+        -288
+      ],
       "id": "57d00df2-2ea0-4f5c-bafc-da759314dd80",
       "name": "RESPONSE - Quota"
     },
@@ -270,7 +303,10 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [672, 80],
+      "position": [
+        672,
+        80
+      ],
       "id": "0c524209-1c97-401b-8366-a33642510e20",
       "name": "Send an Email",
       "webhookId": "df000462-caee-4584-8556-5748b239a720",
@@ -283,11 +319,14 @@
     },
     {
       "parameters": {
-        "jsCode": "const webhook = $('POST - Contact Webhook').first().json.body;\nconst ai = $json.output ?? $json.text ?? {};\n\nfunction toObject(value) {\n  if (typeof value !== 'object' || value === null) return {};\n  return value;\n}\n\nconst aiData = toObject(ai);\n\nconst validPriorities = ['low', 'medium', 'urgent'];\nconst priority = validPriorities.includes(aiData.priority)\n  ? aiData.priority\n  : 'medium';\n\nconst validCategories = ['Technical Task', 'User Story'];\nconst category = validCategories.includes(aiData.category)\n  ? aiData.category\n  : 'Technical Task';\n\nreturn [{\n  json: {\n    assigned_to: {},\n    author_id: 'n8n',\n    category,\n    created_at: new Date().toISOString(),\n    description: aiData.description || webhook.request || '',\n    due_date: aiData.due_date || new Date().toISOString().slice(0, 10),\n    priority,\n    status: 'triage',\n    subtasks: {},\n    title: aiData.title || webhook.subject || 'Stakeholder-Anfrage'\n  }\n}];"
+        "jsCode": "\nconst webhook = $('POST - Contact Webhook').first().json.body;\n\nlet ai = $json.output ?? $json.text ?? {};\nif (typeof ai === 'string') {\n  try { ai = JSON.parse(ai); } catch { ai = {}; }\n}\nif (!ai || typeof ai !== 'object') ai = {};\n\nconst source = `${webhook.subject ?? ''}\\n${webhook.request ?? ''}`;\n\nconst match = source.match(\n  /(?:bis(?:\\s+spätestens)?(?:\\s+(?:zum|am))?|spätestens(?:\\s+am)?|deadline(?:\\s+ist)?(?:\\s+der)?\\s*[:=]?\\s*|fällig(?:\\s+am)?|abgabe(?:\\s+bis)?|fertigstellung(?:\\s+bis)?|endet(?:\\s+am)?)\\s*(\\d{1,2})[./-](\\d{1,2})[./-](\\d{2,4})/i\n);\n\nlet dueDate = '';\n\nif (match) {\n  const day = Number(match[1]);\n  const month = Number(match[2]);\n  const year = Number(match[3]) + (match[3].length === 2 ? 2000 : 0);\n  const check = new Date(Date.UTC(year, month - 1, day));\n\n  if (check.getUTCDate() === day &&\n      check.getUTCMonth() === month - 1 &&\n      check.getUTCFullYear() === year) {\n    dueDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;\n  }\n}\n\nconst today = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Europe/Berlin',\n  year: 'numeric',\n  month: '2-digit',\n  day: '2-digit'\n}).format(new Date());\n\nconst urgentWords = /dringend|sofort|unverzüglich|asap|akut|kritisch|höchste priorität/i.test(source);\n\nlet priority = 'low';\n\nif (dueDate) {\n  const days = Math.round(\n    (Date.parse(dueDate + 'T00:00:00Z') -\n     Date.parse(today + 'T00:00:00Z')) / 86400000\n  );\n\n  priority = days <= 7 ? 'urgent' : days <= 30 ? 'medium' : 'low';\n}\n\nif (urgentWords) priority = 'urgent';\n\nconst validCategories = ['Technical Task', 'User Story'];\nconst category = validCategories.includes(ai.category)\n  ? ai.category\n  : 'Technical Task';\n\nreturn [{\n  json: {\n    assigned_to: {},\n    author_id: 'n8n',\n    category,\n    created_at: new Date().toISOString(),\n    description: ai.description || webhook.request || '',\n    due_date: dueDate,\n    priority,\n    status: 'triage',\n    subtasks: {},\n    title: ai.title || webhook.subject || 'Stakeholder-Anfrage'\n  }\n}];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1328, -96],
+      "position": [
+        1328,
+        -96
+      ],
       "id": "7ab27951-4d83-4fd5-af0b-68baa9194608",
       "name": "Code in JavaScript"
     },
@@ -302,7 +341,10 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [1568, -96],
+      "position": [
+        1568,
+        -96
+      ],
       "id": "64f63afc-3830-4b00-83dc-55350eec854d",
       "name": "HTTP Request"
     }
@@ -416,7 +458,9 @@
       ]
     },
     "RESPONSE - Quota Exceeded": {
-      "main": [[]]
+      "main": [
+        []
+      ]
     },
     "Send an Email": {
       "main": [
@@ -446,7 +490,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "ea9cde61-1bfd-433e-a865-96d2a8410893",
+  "versionId": "17b6a6f3-ddb7-4440-9d8e-7f8d2b17acd9",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e6a6ac654fa32fb96085ecc1237f4963d75b06b57f3756deb4c4eda936ca735f"
