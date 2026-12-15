@@ -10,8 +10,7 @@
 .action-btn:hover,
 .action-btn:hover img {
   color: var(--greeting-name-and-hover);
-  filter: invert(58%) sepia(82%) saturate(1968%) hue-rotate(168deg)
-    brightness(96%) contrast(91%);
+  filter: invert(58%) sepia(82%) saturate(1968%) hue-rotate(168deg) brightness(96%) contrast(91%);
 }
 
 .badge {
@@ -101,15 +100,13 @@
 }
 
 .drag-and-drop-mobile-button:hover {
-  filter: invert(61%) sepia(80%) saturate(2256%) hue-rotate(164deg)
-    brightness(94%) contrast(91%);
+  filter: invert(61%) sepia(80%) saturate(2256%) hue-rotate(164deg) brightness(94%) contrast(91%);
 }
 
 .drag-and-drop-icon {
   width: 20px;
   height: 20px;
-  filter: invert(19%) sepia(13%) saturate(2254%) hue-rotate(176deg)
-    brightness(93%) contrast(92%);
+  filter: invert(19%) sepia(13%) saturate(2254%) hue-rotate(176deg) brightness(93%) contrast(92%);
 }
 
 .task-move-menu {
@@ -233,6 +230,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  width: 100%;
   font-size: 20px;
 }
 
@@ -245,6 +243,48 @@
 .creator-email-link {
   color: inherit;
   text-decoration: none;
+}
+
+.creator-extern {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(235, 252, 136, 1);
+  border-radius: 4px;
+  padding-left: 4px;
+  padding-right: 4px;
+  font-size: 16px;
+}
+
+.creator-extern img,
+.creator-member img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.creator-member {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.creator-email {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding-left: 3px;
+  padding-right: 3px;
+  gap: 4px;
+  font-size: 16px;
+  color: rgba(66, 82, 110, 1);
+}
+
+.creator-email img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
 }
 
 .detail-info-due-date {
@@ -364,10 +404,7 @@
   flex-direction: column;
   background: white;
   width: 525px;
-  padding-top: 48px;
-  padding-bottom: 48px;
-  padding-left: 40px;
-  padding-right: 22px;
+  padding: 48px 40px;
   border-radius: 30px;
   max-height: 90vh;
   font-size: 20px;

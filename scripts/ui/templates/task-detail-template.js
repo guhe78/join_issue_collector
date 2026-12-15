@@ -15,54 +15,57 @@
  * @returns {string} The detail dialog HTML string.
  */
 function dialogTemplate(task, categoryClass) {
-  return `<div class="task-card-detail detail-dialog" onclick="event.stopPropagation()">
-          <div class="detail-header">
-            <div class="category-badge ${categoryClass}">${task.category}</div>
-            <button class="close-btn" onclick="closeTaskDialog()">
-              <img src="../assets/imgs/close.png" alt="Close" />
-            </button>
+  return `
+    <div class="task-card-detail detail-dialog" onclick="event.stopPropagation()">
+      <div class="detail-header">
+        <div class="category-badge ${categoryClass}">${task.category}</div>
+        <button class="close-btn" onclick="closeTaskDialog()">
+          <img src="../assets/imgs/close.png" alt="Close" />
+        </button>
+      </div>
+      <div class="detail-scroll-content">
+        <h1 class="detail-title">${task.title}</h1>
+        <p class="detail-description">${task.description}</p>
+        <div class="detail-info-creator">
+          <span class="detail-label creator-label">Creator:</span>
+          ${creatorDetailsTemplate(task)}
+        </div>
+        <div class="detail-info-due-date">
+          <span class="detail-label">Due date:</span>
+          <span>${reformatDate(task)}</span>
+        </div>
+        <div class="detail-info-priority">
+          <span class="detail-label">Priority:</span>
+          <div class="priority-badge-detail">
+            ${formatPriority(task)}
+            <img src="../assets/imgs/prio-${task.priority}.svg" alt="Priority icon" />
           </div>
-          <div class="detail-scroll-content">
-          <h1 class="detail-title">${task.title}</h1>
-          <p class="detail-description">${task.description}</p>
-          <div class="detail-info-creator">
-            <span class="detail-label">Creator:</span>
-            ${creatorDetailsTemplate(task)}
+        </div>
+        <div class="detail-assigned-section">
+          <span class="detail-label">Assigned To:</span>
+          <div class="detail-contacts-list">
+            ${generateDetailedContactsHtml(task.assigned_to)}
           </div>
-          <div class="detail-info-due-date">
-            <span class="detail-label">Due date:</span>
-            <span>${reformatDate(task)}</span>
+        </div>
+        <div class="detail-subtasks-section">
+          <span class="detail-label">Subtasks</span>
+          <div class="detail-subtasks-list">
+            ${generateDetailedSubtasksHtml(task.firebaseKey, task.subtasks)}
           </div>
-          <div class="detail-info-priority">
-            <span class="detail-label">Priority:</span>
-            <div class="priority-badge-detail">
-              ${formatPriority(task)}
-              <img src="../assets/imgs/prio-${task.priority}.svg" alt="Priority icon" />
-            </div>
-          </div>
-          <div class="detail-assigned-section">
-            <span class="detail-label">Assigned To:</span>
-            <div class="detail-contacts-list">
-              ${generateDetailedContactsHtml(task.assigned_to)}
-            </div>
-          </div>
-          <div class="detail-subtasks-section">
-            <span class="detail-label">Subtasks</span>
-            <div class="detail-subtasks-list">
-              ${generateDetailedSubtasksHtml(task.firebaseKey, task.subtasks)}
-            </div>
-          </div>
-          </div>
-          <div class="detail-footer">
-            <button onclick="deleteTask('tasks', '${task.firebaseKey}'), closeTaskDialog()" class="action-btn">
-              <img src="../assets/imgs/delete.png" alt="delete button icon" /> Delete
-            </button>
-            <div class="footer-divider"></div>
-            <button onclick="editTask('${task.firebaseKey}')" class="action-btn">
-              <img src="../assets/imgs/edit.png" /> Edit
-            </button>
-          </div>
-        </div>`;
+        </div>
+        </div>
+        <div class="detail-footer">
+          <button onclick="deleteTask('tasks', '${task.firebaseKey}'), closeTaskDialog()" class="action-btn">
+            <img src="../assets/imgs/delete.png" alt="delete button icon" /> Delete
+          </button>
+          <div class="footer-divider"></div>
+          <button onclick="editTask('${task.firebaseKey}')" class="action-btn">
+            <img src="../assets/imgs/edit.png" /> Edit
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function creatorDetailsTemplate(task) {
@@ -71,18 +74,25 @@ function creatorDetailsTemplate(task) {
 
   if (task.creator === "member") {
     return `${name.outerHTML}
-      <img src="../assets/imgs/member.png" alt="" />
-      <span>Member</span>`;
+      <div class="creator-member">
+        <img src="../assets/imgs/member.png" alt="" />
+        <span>Member</span>
+      </div>`;
   }
   if (task.creator === "extern" || task.author_id === "n8n") {
     const email = typeof task.creator_email === "string" ? task.creator_email.trim() : "";
-    const emailLink = task.author_id === "n8n" && email
-      ? `<a class="action-btn creator-email-link" href="mailto:${encodeURIComponent(email).replace("%40", "@")}">
+    const emailLink =
+      task.author_id === "n8n" && email
+        ? `<a class="action-btn creator-email-link" href="mailto:${encodeURIComponent(email).replace("%40", "@")}">
           <img src="../assets/imgs/attach_email.png" alt="" />E-mail
         </a>`
-      : "";
-    return `<img src="../assets/imgs/extern.png" alt="" />
-      <span>Extern</span>${task.creator_name || task.author_id === "n8n" ? name.outerHTML : ""}${emailLink}`;
+        : "";
+    return `
+      <div class="creator-extern">
+        <img src="../assets/imgs/extern.png" alt="" />
+        <span>Extern</span>
+      </div>${task.creator_name || task.author_id === "n8n" ? name.outerHTML : ""}
+      <div class="creator-email">${emailLink}</div>`;
   }
   return "<span>Unknown</span>";
 }
