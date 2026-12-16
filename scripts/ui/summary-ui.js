@@ -23,6 +23,31 @@ function initWelcome() {
   }, 2000);
 }
 
+function initEmailRequestCount() {
+  updateEmailRequestCount();
+  setInterval(() => {
+    if (!document.hidden) updateEmailRequestCount();
+  }, 30000);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) updateEmailRequestCount();
+  });
+}
+
+async function updateEmailRequestCount() {
+  const count = document.getElementById("email-request-count");
+  const error = document.getElementById("email-request-error");
+
+  try {
+    const { used } = await getDailyQuota();
+    count.textContent = used;
+    error.hidden = true;
+  } catch (reason) {
+    console.error("Could not load daily email request count:", reason);
+    count.textContent = "–";
+    error.hidden = false;
+  }
+}
+
 /**
  * Updates the DOM elements with the provided summary statistics.
  * @param {Object} summary - The summary object containing task statistics.
@@ -69,7 +94,7 @@ function updateUrgentDeadline() {
  * @returns {void}
  */
 function initCardLinks() {
-  document.querySelectorAll(".card").forEach((card) => {
+  document.querySelectorAll(".summary-container .card").forEach((card) => {
     card.addEventListener("click", () => handleCardClick(card));
   });
 }

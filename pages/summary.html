@@ -50,6 +50,8 @@
     <link rel="stylesheet" href="../styles/summary.css" />
 
     <script src="../scripts/config.js" defer></script>
+    <script src="../config.js" defer></script>
+    <script src="../scripts/issue_collector/quota.js" defer></script>
     <script src="../scripts/services.js" defer></script>
     <script src="../scripts/summary.js" defer></script>
     <script src="../scripts/ui/templates/dropdown-template.js" defer></script>
@@ -165,6 +167,11 @@
                   <p class="date-prior" id="urgent-date">No urgent tasks</p>
                   <p class="deadline-text">Upcoming Deadline</p>
                 </div>
+              </div>
+              <div class="card email-requests">
+                <span class="email-request-count" id="email-request-count" aria-live="polite">&ndash;</span>
+                <span class="email-request-label">Email requests</span>
+                <span class="email-request-error" id="email-request-error" hidden>Could not load requests</span>
               </div>
               <div class="card board">
                 <span class="numbers" id="board-count">0</span>

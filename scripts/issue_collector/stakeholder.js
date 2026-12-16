@@ -2,20 +2,7 @@ const quotaDisplay = document.getElementById("daily-request-limit");
 
 async function updateQuota() {
   try {
-    const url = new URL("quota", CONFIG.WEBHOOK_URL);
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Quota request failed: ${response.status}`);
-
-    const { limit, used } = await response.json();
-    if (
-      !Number.isInteger(limit) ||
-      !Number.isInteger(used) ||
-      limit < 0 ||
-      used < 0 ||
-      used > limit
-    ) {
-      throw new Error("Invalid quota response");
-    }
+    const { limit, used } = await getDailyQuota();
 
     const usedCount = document.createElement("b");
     const limitCount = document.createElement("b");

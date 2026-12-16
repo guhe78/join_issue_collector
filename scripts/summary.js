@@ -6,6 +6,7 @@ async function initSummary() {
   if (!getUserData()) return;
   updateUserUI();
   initWelcome();
+  initEmailRequestCount();
   await getTasks();
   updateSummary();
   initCardLinks();
