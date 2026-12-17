@@ -63,6 +63,15 @@ function navigateLogoHome(event, summaryUrl, indexUrl) {
     : indexUrl;
 }
 
+function goToPreviousPage(event, fallbackUrl) {
+  event.preventDefault();
+  if (window.history.length > 1) {
+    window.history.back();
+    return;
+  }
+  window.location.href = fallbackUrl;
+}
+
 /**
  * Checks if the user is authenticated by verifying the presence of user data in localStorage. If the user is not authenticated, they are redirected to the login page.
  * @returns {void}

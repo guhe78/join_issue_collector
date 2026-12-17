@@ -48,7 +48,14 @@
       </a>
       <div class="stakeholder-card">
         <div class="header">
-          <img class="back-arrow" src="../../assets/imgs/arrow-back-dark.png" alt="Back arrow" />
+          <a
+            href="../../index.html"
+            class="back-arrow"
+            onclick="goToPreviousPage(event, this.href)"
+            aria-label="Go to previous page"
+          >
+            <img src="../../assets/imgs/arrow-back-dark.png" alt="" />
+          </a>
           <p class="daily-request-limit" id="daily-request-limit" role="status">Loading request usage...</p>
         </div>
         <div class="message-content">
