@@ -22,7 +22,7 @@ function updateFieldValidation(input, error, message) {
  * @returns {void}
  */
 function validateRequestEmail() {
-  updateFieldValidation(emailInput, emailError, "Bitte eine gültige E-Mail-Adresse eingeben.");
+  updateFieldValidation(emailInput, emailError, "Please enter a valid email address.");
 }
 
 /**
@@ -39,9 +39,9 @@ emailInput.addEventListener("input", () => {
  * Adds event listeners to the name, subject, and request input fields for validation.
  */
 [
-  ["name", "Bitte einen Namen eingeben."],
-  ["subject", "Bitte einen Betreff eingeben."],
-  ["request", "Bitte eine Anfrage eingeben."],
+  ["name", "Please enter a name."],
+  ["subject", "Please enter a subject line."],
+  ["request", "Please enter a request."],
 ].forEach(([id, message]) => {
   const input = document.getElementById(id);
   const error = document.getElementById(`${id}-error`);
@@ -70,7 +70,7 @@ async function handleRequestSubmit(event) {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   if (!emailPattern.test(data.email)) {
-    showRequestStatus(status, "Bitte eine gültige E-Mail-Adresse eingeben.", "error");
+    showRequestStatus(status, "Please enter a valid email address", "error");
     return;
   }
 
@@ -80,7 +80,7 @@ async function handleRequestSubmit(event) {
     await handleRequestResponse(response, form, status, submitButton);
   } catch (error) {
     console.error("Request submission failed:", error);
-    showRequestStatus(status, "Verbindungsfehler zu n8n.", "error");
+    showRequestStatus(status, "Connection error to n8n.", "error");
     submitButton.disabled = false;
   }
 }
@@ -128,7 +128,7 @@ async function handleRequestResponse(response, form, status, submitButton) {
     return;
   }
 
-  const message = await getResponseMessage(response, "Fehler beim Senden der Daten.");
+  const message = await getResponseMessage(response, "Error sending the data.");
   showRequestStatus(status, message, "error");
   submitButton.disabled = false;
 }

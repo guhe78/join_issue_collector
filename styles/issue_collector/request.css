@@ -82,9 +82,9 @@
 .field-error {
   position: absolute;
   top: 100%;
-  left: 0;
+  left: 16px;
   color: #ff3d3d;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 14px;
 }
 
