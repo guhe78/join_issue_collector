@@ -56,6 +56,13 @@ function getUserData() {
   }
 }
 
+function navigateLogoHome(event, summaryUrl, indexUrl) {
+  event.preventDefault();
+  window.location.href = localStorage.getItem("joinUser")
+    ? summaryUrl
+    : indexUrl;
+}
+
 /**
  * Checks if the user is authenticated by verifying the presence of user data in localStorage. If the user is not authenticated, they are redirected to the login page.
  * @returns {void}

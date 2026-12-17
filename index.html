@@ -43,8 +43,15 @@
   </head>
 
   <body class="has-splash central-body" onload="startSplash()">
-    <div class="splash" id="splash" aria-hidden="true">
-      <img class="splash-logo" src="../assets/imgs/join-logo.svg" alt="Join logo" />
+    <div class="splash" id="splash">
+      <a
+        class="splash-logo"
+        href="./index.html"
+        aria-label="Join home"
+        onclick="navigateLogoHome(event, './pages/summary.html', './index.html')"
+      >
+        <img src="../assets/imgs/join-logo.svg" alt="Join logo" />
+      </a>
     </div>
 
     <div class="top-bar">

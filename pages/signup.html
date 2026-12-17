@@ -56,12 +56,14 @@
 
   <body class="central-body" onload="init()">
     <div class="login-wrapper">
-      <a href="../index.html"
-        ><img
-          class="login-logo"
-          src="../assets/imgs/join-logo.svg"
-          alt="Join Logo"
-      /></a>
+      <a
+        class="login-logo"
+        href="../index.html"
+        aria-label="Join home"
+        onclick="navigateLogoHome(event, 'summary.html', '../index.html')"
+      >
+        <img src="../assets/imgs/join-logo.svg" alt="Join Logo" />
+      </a>
 
       <div class="login-card">
         <a class="back-btn" href="../index.html">

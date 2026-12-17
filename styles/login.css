@@ -40,6 +40,13 @@ body {
   opacity: 1;
 }
 
+.login-logo img,
+.splash-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .login-card {
   background: white;
   padding: 60px 80px;
