@@ -180,6 +180,14 @@ function createTaskObject(status = "todo") {
 function returnTaskObject(titleInput, descInput, categoryLabel, status) {
   const user = getUserData();
   if (!user) throw new Error("Cannot create task without a user session");
+  const creatorEmail = user.isGuest ? "" : user.email?.trim().toLowerCase();
+  const creatorContact = creatorEmail
+    ? contacts.find(
+        (contact) =>
+          typeof contact.email === "string" &&
+          contact.email.trim().toLowerCase() === creatorEmail,
+      )
+    : null;
 
   return {
     assigned_to: getAssignedContacts(),
@@ -188,6 +196,7 @@ function returnTaskObject(titleInput, descInput, categoryLabel, status) {
     creator: user.isGuest ? "extern" : "member",
     creator_name: user.isGuest ? "Gast" : user.name,
     creator_email: user.isGuest ? "" : user.email,
+    creator_contact_id: creatorContact?.firebaseKey || "",
     created_at: new Date().toISOString(),
     description: descInput.value,
     due_date: getDueDateValue(),

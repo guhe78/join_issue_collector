@@ -18,31 +18,48 @@ async function init() {
 
 function openContactFromTaskQuery() {
   const params = new URLSearchParams(window.location.search);
+  const contactId = params.get("contactId");
   const email = params.get("contactEmail")?.trim().toLowerCase();
   const name = params
     .get("contactName")
     ?.trim()
     .replace(/\s+/g, " ")
     .toLowerCase();
-  if (!email && !name) return;
+  if (!contactId && !email && !name) return;
 
-  const contact =
-    (email &&
-      contacts.find(
+  const contactById = contactId
+    ? contacts.find((item) => item.firebaseKey === contactId)
+    : null;
+  const contactByEmail = email
+    ? contacts.find(
         (item) =>
           typeof item.email === "string" &&
           item.email.trim().toLowerCase() === email,
-      )) ||
-    (name &&
-      contacts.find(
+      )
+    : null;
+  const matchingNames = name
+    ? contacts.filter(
         (item) =>
           `${item.firstName} ${item.lastName}`
             .trim()
             .replace(/\s+/g, " ")
             .toLowerCase() === name,
-      ));
+      )
+    : [];
+  const contactByUniqueName =
+    matchingNames.length === 1 ? matchingNames[0] : null;
+  const contact = contactById || contactByEmail || contactByUniqueName;
 
-  if (contact) toggleActiveContact(contact.firebaseKey);
+  if (!contact) {
+    DOM.contactOverviewEl.textContent = "No matching contact found.";
+    return;
+  }
+
+  document.querySelector(".active-contact")?.classList.remove("active-contact");
+  document
+    .getElementById(`contact${contact.firebaseKey}`)
+    ?.classList.add("active-contact");
+  renderContact(contact.firebaseKey);
 }
 
 /**

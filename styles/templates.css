@@ -234,7 +234,6 @@
 .detail-header {
   display: flex;
   justify-content: space-between;
-  padding-right: 24px;
 }
 
 .detail-info-creator {
@@ -256,6 +255,20 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.creator-profile-disabled,
+.creator-profile-disabled:hover,
+.creator-profile-disabled:hover img {
+  color: #8a8a8a;
+  filter: none;
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .creator-extern {

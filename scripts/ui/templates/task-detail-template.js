@@ -9,6 +9,7 @@
  * @param {string} [task.creator] - Creator type, either member or extern.
  * @param {string} [task.creator_name] - Name of the task creator, if available.
  * @param {string} [task.creator_email] - Stakeholder email, if available.
+ * @param {string} [task.creator_contact_id] - Firebase key of the creator's contact.
  * @param {Object} [task.assigned_to] - Assigned contact IDs.
  * @param {Object} [task.subtasks] - Subtask object map.
  * @param {string} categoryClass - CSS class derived from the task category.
@@ -83,10 +84,9 @@ function creatorDetailsTemplate(task) {
         <span>Member</span>
       </div>
     ${name.outerHTML}
-      <a class="action-btn creator-email-link" href="${getCreatorContactUrl(task)}">
-        <img src="../assets/imgs/person.svg" alt="" />
-        <span>Profil</span>
-      </a>
+    <div class="creator-email">
+      ${creatorProfileButton(task)}
+    </div>
       `;
   }
   if (task.creator === "extern" || task.author_id === "n8n") {
@@ -107,9 +107,59 @@ function creatorDetailsTemplate(task) {
   return "<span>Unknown</span>";
 }
 
-function getCreatorContactUrl(task) {
+function creatorProfileButton(task) {
+  const contact = findCreatorContact(task);
+  const buttonContent = `
+    <img src="../assets/imgs/person.svg" alt="" />
+    <span>Profil</span>`;
+
+  if (!contact) {
+    return `<button type="button" class="action-btn creator-email-link creator-profile-disabled" disabled aria-disabled="true">${buttonContent}</button>`;
+  }
+
+  return `<a class="action-btn creator-email-link" href="${getCreatorContactUrl(contact)}">${buttonContent}</a>`;
+}
+
+function findCreatorContact(task) {
+  const availableContacts = Array.isArray(contacts) ? contacts : [];
+  const contactById = task.creator_contact_id
+    ? availableContacts.find(
+        (contact) => contact.firebaseKey === task.creator_contact_id,
+      )
+    : null;
+  if (contactById) return contactById;
+
+  const creatorEmail =
+    typeof task.creator_email === "string"
+      ? task.creator_email.trim().toLowerCase()
+      : "";
+  if (creatorEmail) {
+    const contactByEmail = availableContacts.find(
+      (contact) =>
+        typeof contact.email === "string" &&
+        contact.email.trim().toLowerCase() === creatorEmail,
+    );
+    if (contactByEmail) return contactByEmail;
+  }
+
+  const creatorName = task.creator_name
+    ?.trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+  if (!creatorName) return null;
+
+  const matchingNames = availableContacts.filter(
+    (contact) =>
+      `${contact.firstName} ${contact.lastName}`
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase() === creatorName,
+  );
+  return matchingNames.length === 1 ? matchingNames[0] : null;
+}
+
+function getCreatorContactUrl(contact) {
   const params = new URLSearchParams();
-  if (task.creator_name) params.set("contactName", task.creator_name);
-  if (task.creator_email) params.set("contactEmail", task.creator_email);
+  params.set("contactId", contact.firebaseKey);
   return `contacts.html?${params.toString()}`;
 }
