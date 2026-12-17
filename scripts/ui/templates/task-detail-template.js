@@ -76,11 +76,18 @@ function creatorDetailsTemplate(task) {
   name.textContent = task.creator_name || "Unknown";
 
   if (task.creator === "member") {
-    return `${name.outerHTML}
-      <div class="creator-member">
-        <img src="../assets/imgs/member.png" alt="" />
+    return `
+    
+    <div class="creator-member">
+        <img src="../assets/imgs/member.svg" alt="" />
         <span>Member</span>
-      </div>`;
+      </div>
+    ${name.outerHTML}
+      <a class="action-btn creator-email-link" href="${getCreatorContactUrl(task)}">
+        <img src="../assets/imgs/person.svg" alt="" />
+        <span>Profil</span>
+      </a>
+      `;
   }
   if (task.creator === "extern" || task.author_id === "n8n") {
     const email = typeof task.creator_email === "string" ? task.creator_email.trim() : "";
@@ -92,10 +99,17 @@ function creatorDetailsTemplate(task) {
         : "";
     return `
       <div class="creator-extern">
-        <img src="../assets/imgs/extern.png" alt="" />
+        <img src="../assets/imgs/extern.svg" alt="" />
         <span>Extern</span>
       </div>${task.creator_name || task.author_id === "n8n" ? name.outerHTML : ""}
       <div class="creator-email">${emailLink}</div>`;
   }
   return "<span>Unknown</span>";
+}
+
+function getCreatorContactUrl(task) {
+  const params = new URLSearchParams();
+  if (task.creator_name) params.set("contactName", task.creator_name);
+  if (task.creator_email) params.set("contactEmail", task.creator_email);
+  return `contacts.html?${params.toString()}`;
 }

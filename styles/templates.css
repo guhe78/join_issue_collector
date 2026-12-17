@@ -243,18 +243,19 @@
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
-  font-size: 20px;
+  font-size: 19px;
 }
 
 .detail-info-creator img {
-  width: 25px;
-  height: 20px;
   object-fit: contain;
 }
 
 .creator-email-link {
-  color: inherit;
+  color: rgba(11, 54, 129, 1);
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .creator-extern {
@@ -270,16 +271,26 @@
 
 .creator-extern img,
 .creator-member img {
-  width: 14px;
+  width: auto;
   height: 14px;
   object-fit: contain;
 }
 
+.creator-extern span,
+.creator-member span {
+  font-size: 14px;
+  color: rgba(11, 54, 129, 1);
+}
+
 .creator-member {
-  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  background-color: rgba(146, 255, 188, 1);
+  border-radius: 4px;
+  padding-left: 4px;
+  padding-right: 4px;
+  font-size: 16px;
 }
 
 .creator-email {

@@ -187,6 +187,7 @@ function returnTaskObject(titleInput, descInput, categoryLabel, status) {
     category: categoryLabel,
     creator: user.isGuest ? "extern" : "member",
     creator_name: user.isGuest ? "Gast" : user.name,
+    creator_email: user.isGuest ? "" : user.email,
     created_at: new Date().toISOString(),
     description: descInput.value,
     due_date: getDueDateValue(),

@@ -10,9 +10,39 @@ async function init() {
   await getContacts();
   renderContactsList();
   renderContactMain();
+  openContactFromTaskQuery();
   renderLoginInitials();
   DOM.closeButtonEl.onclick = closeDialog;
   DOM.closeButtonEl.innerHTML = closeIcon();
+}
+
+function openContactFromTaskQuery() {
+  const params = new URLSearchParams(window.location.search);
+  const email = params.get("contactEmail")?.trim().toLowerCase();
+  const name = params
+    .get("contactName")
+    ?.trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+  if (!email && !name) return;
+
+  const contact =
+    (email &&
+      contacts.find(
+        (item) =>
+          typeof item.email === "string" &&
+          item.email.trim().toLowerCase() === email,
+      )) ||
+    (name &&
+      contacts.find(
+        (item) =>
+          `${item.firstName} ${item.lastName}`
+            .trim()
+            .replace(/\s+/g, " ")
+            .toLowerCase() === name,
+      ));
+
+  if (contact) toggleActiveContact(contact.firebaseKey);
 }
 
 /**

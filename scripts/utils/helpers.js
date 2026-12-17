@@ -35,8 +35,8 @@ function getPriorityIcon(priority) {
 }
 
 /**
- * Retrieves the user data from localStorage and returns an object containing the user's initials and name. If the user is a guest, it returns default values for the initials and name.
- * @returns {Object} - An object containing the user's initials and name.
+ * Retrieves the user's initials, name, and email from localStorage.
+ * @returns {Object} - An object containing the user's initials, name, and email.
  */
 function getUserData() {
   const userData = localStorage.getItem("joinUser");
@@ -49,6 +49,7 @@ function getUserData() {
       initials:
         data.firstName[0].toUpperCase() + data.lastName[0].toUpperCase(),
       name: data.firstName + " " + data.lastName,
+      email: data.userEmail,
     };
   } else if (data.isGuest === true) {
     return { initials: "G", name: "Guest", isGuest: true };
