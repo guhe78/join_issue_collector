@@ -445,6 +445,10 @@
   background-color: var(--user-storys);
 }
 
+.bug-report {
+  background-color: var(--bug-report);
+}
+
 @keyframes slideInRight {
   from {
     transform: translate(100%, -50%);

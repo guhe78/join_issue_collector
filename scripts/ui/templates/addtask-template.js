@@ -206,6 +206,9 @@ function addTaskTemplate() {
                   <div class="select-option" data-value="userstory">
                     User Story
                   </div>
+                  <div class="select-option" data-value="bugreport">
+                    Bug Report
+                  </div>
                 </div>
               </div>
 

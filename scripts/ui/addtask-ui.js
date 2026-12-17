@@ -205,6 +205,7 @@ function returnTaskObject(titleInput, descInput, categoryLabel, status) {
 function getCategoryLabel(categoryValue) {
   if (categoryValue === "technical") return "Technical Task";
   if (categoryValue === "userstory") return "User Story";
+  if (categoryValue === "bugreport") return "Bug Report";
   return categoryValue;
 }
 
