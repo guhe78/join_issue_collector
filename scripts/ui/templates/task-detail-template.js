@@ -18,7 +18,10 @@ function dialogTemplate(task, categoryClass) {
   return `
     <div class="task-card-detail detail-dialog" onclick="event.stopPropagation()">
       <div class="detail-header">
-        <div class="category-badge ${categoryClass}">${task.category}</div>
+        <div class="task-category-indicator">
+          <div class="category-badge ${categoryClass}">${task.category}</div>
+          ${task.author_id === "n8n" ? '<img class="ai-generated-image" src="../assets/imgs/ai_generated.svg" alt="AI generated" />' : ""}
+        </div>
         <button class="close-btn" onclick="closeTaskDialog()">
           <img src="../assets/imgs/close.png" alt="Close" />
         </button>

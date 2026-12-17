@@ -184,6 +184,18 @@
   font-size: 21px;
 }
 
+.task-category-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-generated-image {
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+}
+
 .close-btn {
   width: 32px;
   height: 32px;
