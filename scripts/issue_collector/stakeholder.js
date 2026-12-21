@@ -3,6 +3,7 @@ const messageWrapper = document.getElementById("message-wrapper");
 let limitReached = false;
 
 messageWrapper.innerHTML = welcomeMessageNormal();
+document.querySelector(".back-arrow").innerHTML = arrowLeftIcon();
 
 /**
  * Loads the daily quota and updates the welcome message and usage display.
@@ -16,6 +17,7 @@ async function updateQuota() {
   } catch (error) {
     console.error("Could not load daily quota:", error);
     quotaDisplay.textContent = "Request usage could not be loaded.";
+    quotaDisplay.classList.remove("limit-reached");
   }
 }
 
@@ -38,6 +40,8 @@ function updateWelcomeMessage(reached) {
  * @returns {void}
  */
 function displayQuota(used, limit) {
+  quotaDisplay.classList.toggle("limit-reached", used >= limit);
+
   const usedCount = document.createElement("b");
   const limitCount = document.createElement("b");
   usedCount.textContent = used;

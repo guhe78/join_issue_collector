@@ -37,8 +37,12 @@
 
     <script src="../../scripts/utils/helpers.js"></script>
     <script src="../../config.js"></script>
+    <script src="../../scripts/icons/icons.js" defer></script>
     <script src="../../scripts/issue_collector/quota.js" defer></script>
-    <script src="../../scripts/ui/templates/issue_collector/stakeholder-templates.js" defer></script>
+    <script
+      src="../../scripts/ui/templates/issue_collector/stakeholder-templates.js"
+      defer
+    ></script>
     <script src="../../scripts/issue_collector/stakeholder.js" defer></script>
   </head>
 
@@ -49,20 +53,19 @@
       </a>
       <div class="stakeholder-card">
         <div class="header">
+          <h1>Welcome</h1>
           <a
             href="../../index.html"
             class="back-arrow"
             onclick="goToPreviousPage(event, this.href)"
             aria-label="Go to previous page"
           >
-            <img src="../../assets/imgs/arrow-back-dark.png" alt="" />
           </a>
           <p class="daily-request-limit" id="daily-request-limit" role="status">
             Loading request usage...
           </p>
         </div>
         <div class="message-content">
-          <h1>Welcome</h1>
           <div class="message-wrapper" id="message-wrapper"></div>
         </div>
       </div>

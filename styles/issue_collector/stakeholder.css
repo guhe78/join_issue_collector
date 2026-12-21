@@ -1,7 +1,11 @@
 .login-logo {
-  height: 56px;
   left: 40px;
   top: 29px;
+}
+
+.login-logo img {
+  height: 56px;
+  width: auto;
 }
 
 .content-wrapper {
@@ -11,23 +15,55 @@
   justify-content: flex-start;
   gap: 56px;
 
-  width: 1121px;
+  width: 100%;
+  max-width: 1121px;
   height: 100vh;
   padding: 85px 0px;
 }
 
 .header {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  row-gap: 48px;
   width: 100%;
+  max-width: 1440px;
   padding: 0 40px;
-  box-sizing: border-box;
 }
 
 .back-arrow {
   cursor: pointer;
+}
+
+.back-arrow svg {
+  color: rgba(42, 54, 71, 1);
+  height: 21px;
+  width: auto;
+}
+
+.header .back-arrow {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.header .daily-request-limit {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.daily-request-limit.limit-reached {
+  color: red;
+}
+
+.header h1 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+}
+
+.stakeholder-card {
+  gap: 40px;
 }
 
 .daily-request-limit {
@@ -54,7 +90,8 @@
   flex-direction: row;
   gap: 40px;
 
-  width: 964px;
+  width: 100%;
+  max-width: 964px;
 }
 
 .message-wrapper img {
@@ -114,4 +151,42 @@
   font-size: 20px;
   font-weight: 500;
   color: rgba(42, 54, 71, 1);
+}
+
+@media (max-width: 1440px) {
+  .header {
+    padding: 40px 60px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .back-arrow svg {
+    color: rgba(23, 125, 168, 1);
+  }
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+    padding: 0 24px;
+  }
+
+  .header h1 {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+
+    font-size: 40px;
+  }
+
+  .header .back-arrow {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .header .daily-request-limit {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
 }
