@@ -96,3 +96,46 @@ body {
 .footer-links a:hover {
   color: #29abe3;
 }
+
+@media (max-width: 1024px) {
+  .top-bar {
+    order: 0;
+    padding-top: 0px;
+    gap: 16px;
+  }
+
+  .top-bar .primary-btn {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 1);
+    border: none;
+    font-size: 19px;
+    width: auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .welcome-card {
+    max-width: 396px;
+    padding: 64px 80px;
+  }
+
+  .welcome-message {
+    gap: 24px;
+  }
+
+  .subtext {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .welcome-button-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 70px;
+  }
+
+  .button-group-item {
+    align-items: center;
+    gap: 16px;
+  }
+}
