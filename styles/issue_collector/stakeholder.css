@@ -1,3 +1,19 @@
+body.central-body {
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+}
+
+.footer-links {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: auto 0 40px;
+  justify-content: center;
+}
+
 .login-logo {
   left: 40px;
   top: 29px;
@@ -17,7 +33,7 @@
 
   width: 100%;
   max-width: 1121px;
-  height: 100vh;
+  height: auto;
   padding: 85px 0px;
 }
 
@@ -53,7 +69,7 @@
 }
 
 .daily-request-limit.limit-reached {
-  color: red;
+  color: rgba(222, 53, 0, 1);
 }
 
 .header h1 {
@@ -67,7 +83,7 @@
 }
 
 .daily-request-limit {
-  font-size: 14px;
+  font-size: 16px;
   color: rgba(23, 125, 168, 1);
 }
 
@@ -86,18 +102,33 @@
 }
 
 .message-wrapper {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 416px);
   gap: 40px;
-
   width: 100%;
   max-width: 964px;
+  text-align: justify;
+}
+
+.stakeholder-headline,
+.request-limit-reached {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.used-count,
+.limit-count {
+  font-size: 19px;
+  font-weight: 600;
 }
 
 .message-wrapper img {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
   width: 100%;
   max-width: 416px;
-  object-fit: contain;
+  height: auto;
 }
 
 .stakeholder-message {
@@ -110,9 +141,8 @@
 }
 
 .stakeholder-text-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  grid-column: 1;
+  grid-row: 2;
 }
 
 .request-btn {
@@ -128,6 +158,9 @@
   font-size: 16px;
 
   align-self: flex-start;
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
 }
 
 .stakeholder-headline {
@@ -160,13 +193,24 @@
 }
 
 @media (max-width: 1024px) {
+  .login-logo {
+    position: static;
+    left: auto;
+    top: auto;
+  }
+
+  .content-wrapper {
+    padding: 37px 19px;
+    gap: 64px;
+  }
+
   .back-arrow svg {
     color: rgba(23, 125, 168, 1);
   }
   .header {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 8px;
-    padding: 0 24px;
+    padding: 0;
   }
 
   .header h1 {
@@ -188,5 +232,25 @@
     grid-column: 1 / -1;
     grid-row: 2;
     justify-self: start;
+  }
+
+  .message-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .message-wrapper img {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    max-width: 292px;
+  }
+
+  .stakeholder-text-wrapper {
+    grid-row: 3;
+  }
+
+  .request-btn {
+    grid-row: 4;
+    justify-self: center;
   }
 }

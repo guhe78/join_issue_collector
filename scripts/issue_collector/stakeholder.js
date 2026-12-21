@@ -42,8 +42,10 @@ function updateWelcomeMessage(reached) {
 function displayQuota(used, limit) {
   quotaDisplay.classList.toggle("limit-reached", used >= limit);
 
-  const usedCount = document.createElement("b");
-  const limitCount = document.createElement("b");
+  const usedCount = document.createElement("span");
+  const limitCount = document.createElement("span");
+  usedCount.className = "used-count";
+  limitCount.className = "limit-count";
   usedCount.textContent = used;
   limitCount.textContent = limit;
   quotaDisplay.replaceChildren(usedCount, " of ", limitCount, " requests used today");
