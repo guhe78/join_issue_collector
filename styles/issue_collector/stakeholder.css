@@ -58,6 +58,8 @@
 }
 
 .message-wrapper img {
+  width: 100%;
+  max-width: 416px;
   object-fit: contain;
 }
 
@@ -93,5 +95,23 @@
 
 .stakeholder-headline {
   font-size: 28px;
+  color: rgba(42, 54, 71, 1);
+}
+
+.stakeholder-text {
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.request-limit-reached {
+  background-color: rgba(255, 210, 210, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
   color: rgba(42, 54, 71, 1);
 }

@@ -1,0 +1,54 @@
+function welcomeMessageNormal() {
+  return `
+    <div class="stakeholder-message">
+      <p class="stakeholder-headline">
+        Easily create a ticket by sending a request — no extra steps needed.
+      </p>
+      <div class="stakeholder-text-wrapper">
+        <p class="stakeholder-text">
+          On this platform, you can submit your feature requests via a request form. Our AI
+          system will automatically generate a ticket with a deadline and priority level.
+        </p>
+        <p class="stakeholder-text">
+          A total of 10 requests can be created per day. After this limit, request can still
+          be sent, but they will be manually reviewed by our team instead of generating AI
+          tickets.
+        </p>
+      </div>
+      <a
+        href="../../pages/issue_collector/request.html"
+        class="request-btn"
+        id="login-stakeholder-button"
+        >Create a request</a
+      >
+    </div>
+    <img
+      src="../../assets/imgs/stakeholder-illustration.png"
+      alt="Stakeholder illustration"
+    />
+  `;
+}
+
+function welcomeMessageLimitReached() {
+  return `
+    <div class="stakeholder-message">
+      <p class="request-limit-reached">The daily 10-request limit has been reached!</p>
+      <div class="stakeholder-text-wrapper">
+        <p class="stakeholder-text">
+          Need more? No worries &mdash; you can still send requests, but our team will
+          review them manually instead of using AI to create tickets.
+        </p>
+      </div>
+      <a
+        href="../../pages/issue_collector/request.html"
+        class="request-btn"
+        id="login-stakeholder-button"
+        >Create a request</a
+      >
+    </div>
+    <img
+      src="../../assets/imgs/stakeholder-illustration-second.png"
+      alt="Stakeholder illustration"
+    />
+  `;
+}
