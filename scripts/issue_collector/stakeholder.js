@@ -1,8 +1,8 @@
 const quotaDisplay = document.getElementById("daily-request-limit");
 const messageWrapper = document.getElementById("message-wrapper");
-let limitReached = false;
+let limitReached = null;
 
-messageWrapper.innerHTML = welcomeMessageNormal();
+messageWrapper.innerHTML = welcomeMessageQuotaUnknown();
 document.querySelector(".back-arrow").innerHTML = arrowLeftIcon();
 
 /**
@@ -16,6 +16,7 @@ async function updateQuota() {
     displayQuota(used, limit);
   } catch (error) {
     console.error("Could not load daily quota:", error);
+    updateWelcomeMessage(null);
     quotaDisplay.textContent = "Request usage could not be loaded.";
     quotaDisplay.classList.remove("limit-reached");
   }
@@ -23,14 +24,16 @@ async function updateQuota() {
 
 /**
  * Updates the welcome message when the daily limit status changes.
- * @param {boolean} reached - Whether the daily limit has been reached.
+ * @param {boolean|null} reached - Whether the daily limit has been reached, or null if unknown.
  * @returns {void}
  */
 function updateWelcomeMessage(reached) {
-  if (reached !== limitReached) {
-    messageWrapper.innerHTML = reached ? welcomeMessageLimitReached() : welcomeMessageNormal();
-    limitReached = reached;
-  }
+  if (reached === limitReached) return;
+  messageWrapper.innerHTML =
+    reached === null
+      ? welcomeMessageQuotaUnknown()
+      : reached ? welcomeMessageLimitReached() : welcomeMessageNormal();
+  limitReached = reached;
 }
 
 /**

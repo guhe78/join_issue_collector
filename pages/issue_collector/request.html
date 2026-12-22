@@ -66,6 +66,7 @@
               id="name"
               name="name"
               placeholder="Name"
+              aria-label="Name"
               aria-describedby="name-error"
               required
             />
@@ -79,6 +80,7 @@
                 id="email"
                 name="email"
                 placeholder="Email"
+                aria-label="Email"
                 pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
                 title="Please enter a valid email address"
                 aria-describedby="email-error"
@@ -93,6 +95,7 @@
               id="subject"
               name="subject"
               placeholder="Subject"
+              aria-label="Subject"
               aria-describedby="subject-error"
               required
             />
@@ -104,6 +107,7 @@
               name="request"
               rows="5"
               placeholder="Your request..."
+              aria-label="Your request"
               aria-describedby="request-error"
               required
             ></textarea>
@@ -114,8 +118,8 @@
         <div id="request-status" class="request-status" role="status" aria-live="polite"></div>
       </div>
       <div class="footer-links">
-        <a href="./pages/privacy-policy.html">Privacy Policy</a>
-        <a href="./pages/legal-notice.html">Legal notice</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../legal-notice.html">Legal notice</a>
       </div>
     </div>
   </body>

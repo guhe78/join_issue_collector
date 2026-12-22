@@ -116,7 +116,7 @@ body {
 @media (max-width: 850px) {
   .welcome-card {
     max-width: 396px;
-    padding: 64px 80px;
+    padding: 64px 36px;
   }
 
   .welcome-message {
@@ -137,5 +137,11 @@ body {
   .button-group-item {
     align-items: center;
     gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .central-body {
+    padding: 16px;
   }
 }

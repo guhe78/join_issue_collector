@@ -78,10 +78,6 @@ body.central-body {
   justify-self: center;
 }
 
-.stakeholder-card {
-  gap: 40px;
-}
-
 .daily-request-limit {
   font-size: 16px;
   color: rgba(23, 125, 168, 1);

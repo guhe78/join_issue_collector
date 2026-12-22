@@ -48,3 +48,26 @@ function welcomeMessageLimitReached() {
     >
   `;
 }
+
+function welcomeMessageQuotaUnknown() {
+  return `
+    <p class="stakeholder-headline">
+      The availability of AI processing is currently unknown.
+    </p>
+    <img
+      src="../../assets/imgs/stakeholder-illustration.png"
+      alt="Stakeholder illustration"
+    />
+    <div class="stakeholder-text-wrapper">
+      <p class="stakeholder-text">
+        You can still send a request. It will be processed according to the available daily quota.
+      </p>
+    </div>
+    <a
+      href="../../pages/issue_collector/request.html"
+      class="request-btn"
+      id="login-stakeholder-button"
+      >Create a request</a
+    >
+  `;
+}
