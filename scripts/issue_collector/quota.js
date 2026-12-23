@@ -4,7 +4,6 @@
  * @throws {Error} If the quota request fails or the response is invalid.
  */
 async function getDailyQuota() {
-  const url = new URL("quota", CONFIG.WEBHOOK_URL);
   const response = await fetch(CONFIG.QUOTA_URL, { cache: "no-store" });
   if (!response.ok) throw new Error(`Quota request failed: ${response.status}`);
 
