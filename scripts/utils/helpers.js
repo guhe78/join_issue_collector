@@ -16,6 +16,18 @@ function makeArray(data) {
   return array;
 }
 
+function normalizeEmail(email) {
+  return typeof email === "string" ? email.trim().toLowerCase() : "";
+}
+
+function findContactsByEmail(contactList, email) {
+  const normalizedEmail = normalizeEmail(email);
+  if (!normalizedEmail) return [];
+  return contactList.filter(
+    (contact) => normalizeEmail(contact.email) === normalizedEmail,
+  );
+}
+
 /**
  * Retrieves the appropriate priority icon based on the given priority level.
  * @param {string} priority - The priority level (e.g., "low", "medium", "urgent").

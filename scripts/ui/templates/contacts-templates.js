@@ -9,6 +9,10 @@
  * @returns {string} The HTML string for a contact list item.
  */
 function contactTemplate(contact) {
+  const user = getUserData();
+  const userEmail = normalizeEmail(user?.email);
+  const isCurrentUser =
+    !user?.isGuest && userEmail && normalizeEmail(contact.email) === userEmail;
   return `
     <div class="contact" id="contact${contact.firebaseKey}" 
         onclick="toggleActiveContact('${contact.firebaseKey}')" tabindex="0">
@@ -16,7 +20,7 @@ function contactTemplate(contact) {
         ${contact.firstName[0].toUpperCase()}${contact.lastName[0].toUpperCase()}
       </div>
       <div class="contact-data">
-        <p class="name">${contact.firstName} ${contact.lastName}</p>
+        <p class="name">${contact.firstName} ${contact.lastName}${isCurrentUser ? " (You)" : ""}</p>
         <p class="email">${contact.email}</p>
       </div>
     </div>

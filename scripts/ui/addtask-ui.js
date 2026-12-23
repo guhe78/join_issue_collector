@@ -180,13 +180,11 @@ function createTaskObject(status = "triage") {
 function returnTaskObject(titleInput, descInput, categoryLabel, status) {
   const user = getUserData();
   if (!user) throw new Error("Cannot create task without a user session");
-  const creatorEmail = user.isGuest ? "" : user.email?.trim().toLowerCase();
-  const creatorContact = creatorEmail
-    ? contacts.find(
-        (contact) =>
-          typeof contact.email === "string" && contact.email.trim().toLowerCase() === creatorEmail,
-      )
-    : null;
+  const creatorContacts = findContactsByEmail(
+    contacts,
+    user.isGuest ? "" : user.email,
+  );
+  const creatorContact = creatorContacts.length === 1 ? creatorContacts[0] : null;
 
   return {
     assigned_to: getAssignedContacts(),

@@ -114,7 +114,7 @@ function creatorProfileButton(task) {
     <span>Profil</span>`;
 
   if (!contact) {
-    return `<button type="button" class="action-btn creator-email-link creator-profile-disabled" disabled aria-disabled="true">${buttonContent}</button>`;
+    return `<button type="button" class="action-btn creator-email-link creator-profile-disabled" disabled aria-disabled="true" title="No unique contact matches the creator's email.">${buttonContent}</button>`;
   }
 
   return `<a class="action-btn creator-email-link" href="${getCreatorContactUrl(contact)}">${buttonContent}</a>`;
@@ -122,44 +122,12 @@ function creatorProfileButton(task) {
 
 function findCreatorContact(task) {
   const availableContacts = Array.isArray(contacts) ? contacts : [];
-  const contactById = task.creator_contact_id
-    ? availableContacts.find(
-        (contact) => contact.firebaseKey === task.creator_contact_id,
-      )
-    : null;
-  if (contactById) return contactById;
-
-  const creatorEmail =
-    typeof task.creator_email === "string"
-      ? task.creator_email.trim().toLowerCase()
-      : "";
-  if (creatorEmail) {
-    const contactByEmail = availableContacts.find(
-      (contact) =>
-        typeof contact.email === "string" &&
-        contact.email.trim().toLowerCase() === creatorEmail,
-    );
-    if (contactByEmail) return contactByEmail;
-  }
-
-  const creatorName = task.creator_name
-    ?.trim()
-    .replace(/\s+/g, " ")
-    .toLowerCase();
-  if (!creatorName) return null;
-
-  const matchingNames = availableContacts.filter(
-    (contact) =>
-      `${contact.firstName} ${contact.lastName}`
-        .trim()
-        .replace(/\s+/g, " ")
-        .toLowerCase() === creatorName,
-  );
-  return matchingNames.length === 1 ? matchingNames[0] : null;
+  const matchingContacts = findContactsByEmail(availableContacts, task.creator_email);
+  return matchingContacts.length === 1 ? matchingContacts[0] : null;
 }
 
 function getCreatorContactUrl(contact) {
   const params = new URLSearchParams();
-  params.set("contactId", contact.firebaseKey);
+  params.set("contactEmail", contact.email);
   return `contacts.html?${params.toString()}`;
 }

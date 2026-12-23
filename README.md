@@ -13,6 +13,12 @@ Join ist ein webbasiertes Aufgabenmanagement-Projekt, das im Rahmen eines Gruppe
 - Manuelle Weiterleitung über E-Mail nach Erreichen des täglichen KI-Limits
 - Anzeige des verbleibenden beziehungsweise verwendeten täglichen KI-Kontingents
 
+Bei der Anmeldung eines Members wird dessen Kontakt anhand der E-Mail-Adresse
+zugeordnet oder bei Bedarf angelegt. Eine Telefonnummer ist optional. Der eigene
+Kontakt ist mit „(You)“ markiert; das Profil eines Task-Erstellers öffnet den
+passenden Kontakt. Für die Zuordnung muss die E-Mail-Adresse eindeutig sein.
+Ältere Tasks ohne Ersteller-E-Mail können nicht zugeordnet werden.
+
 ## Technologie
 
 - HTML

@@ -55,8 +55,8 @@ async function updateContact(firebaseKey) {
   const lastName = contact.lastName;
   const email = contact.email;
   const phone = contact.phone;
-  if (!firstName || !lastName || !email || !phone) {
-    return false;
+  if (!firstName || !lastName || !email) {
+    throw new Error("Contact name and email are required");
   }
   let updatedContact = {
     firstName: firstName,

@@ -57,18 +57,13 @@ function validateEmail() {
 }
 
 /**
- * Validates the phone input by checking if it is not empty and if it matches a valid phone format. It displays appropriate warning messages if the validation fails.
+ * Validates the optional phone input and displays a warning if its format is invalid.
  * @returns {boolean} - Returns true if the phone number is valid, otherwise false.
  */
 function validatePhone() {
   const phone = DOM.contactPhoneEl.value.trim();
 
-  if (phone.length === 0) {
-    DOM.warningMessagePhoneEl.textContent = "Phone number required";
-    return false;
-  }
-
-  if (!checkPhone(phone)) {
+  if (phone && !checkPhone(phone)) {
     DOM.warningMessagePhoneEl.textContent = "Please enter a valid phone number";
     return false;
   }

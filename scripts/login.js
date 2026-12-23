@@ -22,16 +22,63 @@ DOM.loginGuestButtonEl.addEventListener("click", () => {
  */
 async function userLogin(event) {
   event.preventDefault();
-  const loginData = getLoginInput();
-  const users = await loadUsers();
-  const user = validateUser(users, loginData);
-
-  if (!user) {
-    showLoginError();
-    return;
+  if (DOM.loginButtonEl.disabled) return;
+  DOM.loginButtonEl.disabled = true;
+  DOM.loginGuestButtonEl.disabled = true;
+  DOM.warningMessageLoginEl.textContent = "";
+  try {
+    const loginData = getLoginInput();
+    const users = await loadUsers();
+    const user = validateUser(users, loginData);
+    if (!user) {
+      showLoginError();
+      return;
+    }
+    await ensureMemberContact(user);
+    persistUser(user);
+    window.location.href = "../pages/summary.html";
+  } catch (error) {
+    console.error("Login failed:", error);
+    DOM.warningMessageLoginEl.textContent =
+      error.name === "DuplicateContactError"
+        ? "Multiple contacts have your email address. Please resolve the duplicates."
+        : "Login or contact setup failed. Please try again.";
+  } finally {
+    DOM.loginButtonEl.disabled = false;
+    DOM.loginGuestButtonEl.disabled = false;
   }
-  persistUser(user);
-  window.location.href = "../pages/summary.html";
+}
+
+async function ensureMemberContact(user) {
+  if (!normalizeEmail(user.userEmail)) {
+    throw new Error("Member email is missing");
+  }
+  const response = await fetch(BASE_URL + "contacts.json");
+  if (!response.ok) {
+    throw new Error(`Could not load contacts: ${response.status}`);
+  }
+  const data = await response.json();
+  if (data !== null && (typeof data !== "object" || Array.isArray(data))) {
+    throw new Error("Invalid contacts data");
+  }
+  const matchingContacts = findContactsByEmail(
+    data ? makeArray(data) : [],
+    user.userEmail,
+  );
+  if (matchingContacts.length > 1) {
+    const error = new Error("Multiple contacts have the member's email address");
+    error.name = "DuplicateContactError";
+    throw error;
+  }
+  if (matchingContacts.length === 0) {
+    await postData("contacts", {
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.userEmail.trim(),
+      phone: "",
+      badgeColor: getRandomColor(),
+    });
+  }
 }
 
 /**

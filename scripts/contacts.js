@@ -19,39 +19,25 @@ async function init() {
 function openContactFromTaskQuery() {
   const params = new URLSearchParams(window.location.search);
   const contactId = params.get("contactId");
-  const email = params.get("contactEmail")?.trim().toLowerCase();
-  const name = params
-    .get("contactName")
-    ?.trim()
-    .replace(/\s+/g, " ")
-    .toLowerCase();
-  if (!contactId && !email && !name) return;
+  const email = normalizeEmail(params.get("contactEmail"));
+  if (!contactId && !email) {
+    if (params.has("contactEmail") || params.has("contactName")) {
+      DOM.contactOverviewEl.textContent = "No matching contact found.";
+    }
+    return;
+  }
 
-  const contactById = contactId
+  const contactById = contactId && !email
     ? contacts.find((item) => item.firebaseKey === contactId)
     : null;
-  const contactByEmail = email
-    ? contacts.find(
-        (item) =>
-          typeof item.email === "string" &&
-          item.email.trim().toLowerCase() === email,
-      )
-    : null;
-  const matchingNames = name
-    ? contacts.filter(
-        (item) =>
-          `${item.firstName} ${item.lastName}`
-            .trim()
-            .replace(/\s+/g, " ")
-            .toLowerCase() === name,
-      )
-    : [];
-  const contactByUniqueName =
-    matchingNames.length === 1 ? matchingNames[0] : null;
-  const contact = contactById || contactByEmail || contactByUniqueName;
+  const matchingContacts = findContactsByEmail(contacts, email);
+  const contact = contactById ||
+    (matchingContacts.length === 1 ? matchingContacts[0] : null);
 
   if (!contact) {
-    DOM.contactOverviewEl.textContent = "No matching contact found.";
+    DOM.contactOverviewEl.textContent = matchingContacts.length > 1
+      ? "Multiple contacts have this email address."
+      : "No matching contact found.";
     return;
   }
 
