@@ -149,7 +149,7 @@ async function handleRequestResponse(response, form, status, submitButton) {
       showRequestStatus(
         status,
         "Could not confirm that your request was sent. Please check with the team before retrying.",
-        "error"
+        "error",
       );
       submitButton.disabled = false;
     }
@@ -169,10 +169,12 @@ async function handleRequestResponse(response, form, status, submitButton) {
 async function getQuotaExceededMessage(response) {
   try {
     const result = await response.json();
-    const message = "Das Tageslimit von 10 Anfragen wurde erreicht.";
-    return result?.success === false && result?.remaining === 0 && result?.message === message
-      ? message
-      : null;
+
+    if (result?.success === false && result?.remaining === 0) {
+      return "The daily limit of 10 requests has been reached.";
+    }
+
+    return null;
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
     console.warn("Could not read quota response:", error);
