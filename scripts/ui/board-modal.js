@@ -1,12 +1,12 @@
-let currentBoardStatus = "todo";
+let currentBoardStatus = "triage";
 
 /**
  * Opens the Add Task modal and initializes it.
- * @param {string} [status="todo"] The board status where the task will be added.
+ * @param {string} [status="triage"] The board status where the task will be added.
  */
 async function openAddTaskModal(status) {
   if (status === undefined) {
-    status = "todo";
+    status = "triage";
   }
   currentBoardStatus = status;
   let dialog = document.getElementById("dialog");

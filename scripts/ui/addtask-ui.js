@@ -160,7 +160,7 @@ function redirectToBoard() {
  * @param {string} [status="todo"] The status of the task.
  * @returns {Object} The created task object.
  */
-function createTaskObject(status = "todo") {
+function createTaskObject(status = "triage") {
   let titleInput = document.getElementById("title");
   let descInput = document.getElementById("desc");
   let catHidden = document.getElementById("catHidden");
@@ -184,8 +184,7 @@ function returnTaskObject(titleInput, descInput, categoryLabel, status) {
   const creatorContact = creatorEmail
     ? contacts.find(
         (contact) =>
-          typeof contact.email === "string" &&
-          contact.email.trim().toLowerCase() === creatorEmail,
+          typeof contact.email === "string" && contact.email.trim().toLowerCase() === creatorEmail,
       )
     : null;
 
