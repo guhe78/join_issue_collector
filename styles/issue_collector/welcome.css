@@ -97,14 +97,39 @@ body {
   color: #29abe3;
 }
 
+.welcome-header {
+  display: contents;
+}
+
+@media (min-width: 1025px) {
+  .login-logo {
+    display: none;
+  }
+
+  .splash.animate .splash-logo {
+    transform: none;
+  }
+}
+
 @media (max-width: 1024px) {
   body.central-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+    justify-items: center;
+    align-items: stretch;
     height: auto;
     min-height: 100vh;
     min-height: 100dvh;
     overflow-y: auto;
-    justify-content: flex-start;
+    justify-content: stretch;
     padding: 24px 16px;
+  }
+
+  .welcome-header {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
   }
 
   .login-logo {
@@ -116,8 +141,8 @@ body {
   }
 
   .welcome-card {
-    flex-shrink: 0;
-    margin-block: auto;
+    justify-self: center;
+    margin: 0;
   }
 
   .welcome-footer-links {
@@ -125,12 +150,15 @@ body {
     width: auto;
     height: auto;
     margin: 0;
+    align-self: end;
     padding-top: 40px;
-    flex-shrink: 0;
   }
 
   .top-bar {
     order: 0;
+    margin-top: auto;
+    flex-shrink: 0;
+    align-self: center;
     padding-top: 16px;
     padding-bottom: 8px;
     gap: 16px;
