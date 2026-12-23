@@ -107,6 +107,14 @@ body {
     padding: 24px 16px;
   }
 
+  .login-logo {
+    position: static;
+    align-self: flex-start;
+    flex-shrink: 0;
+    width: 64px;
+    height: auto;
+  }
+
   .welcome-card {
     flex-shrink: 0;
     margin-block: auto;
@@ -123,7 +131,8 @@ body {
 
   .top-bar {
     order: 0;
-    padding-top: 0px;
+    padding-top: 16px;
+    padding-bottom: 8px;
     gap: 16px;
   }
 

@@ -10,43 +10,10 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [
-        0,
-        0
-      ],
+      "position": [0, 0],
       "id": "8eef13a9-b5de-46bf-b6d7-8499ba7cd46d",
       "name": "POST - Contact Webhook",
       "webhookId": "caf5fbc4-f0e8-4767-a2e6-ab2f419b6d51"
-    },
-    {
-      "parameters": {
-        "operation": "get",
-        "dataTableId": {
-          "__rl": true,
-          "value": "TTHLdfSwYnqQMHlz",
-          "mode": "list",
-          "cachedResultName": "daily_quota",
-          "cachedResultUrl": "/projects/VDtJQrs6tFU2mr0A/datatables/TTHLdfSwYnqQMHlz"
-        },
-        "matchType": "allConditions",
-        "filters": {
-          "conditions": [
-            {
-              "keyName": "date",
-              "keyValue": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        224,
-        0
-      ],
-      "id": "b3a9ca35-736d-4b31-b632-63f06c939dfd",
-      "name": "GET - Daily Quota",
-      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -74,10 +41,7 @@
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
-      "position": [
-        448,
-        0
-      ],
+      "position": [448, 0],
       "id": "944b740e-2ce9-4a80-b2fe-6a26259eaf08",
       "name": "IF - Quota Available"
     },
@@ -136,10 +100,7 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [
-        672,
-        -96
-      ],
+      "position": [672, -96],
       "id": "697d041e-f4ec-44b1-ab20-ed23c37bb77a",
       "name": "UPDATE - Daily Quota"
     },
@@ -153,25 +114,19 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [
-        864,
-        272
-      ],
+      "position": [688, 288],
       "id": "592b9a53-af31-4a05-afea-c6d28bbf4ae5",
       "name": "RESPONSE - Quota Exceeded"
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "=# Rolle und Aufgabe\n\nDu bist ein intelligenter Assistent zur Analyse von Stakeholder-Anfragen. Deine Aufgabe ist es, eingehende Kontaktformular-Anfragen zu analysieren, ihre Wichtigkeit einzuschätzen und daraus gegebenenfalls einen Task zu erstellen.\n\n## 1. Wichtigkeit der Anfrage erkennen\n\nAnalysiere den Betreff und den Inhalt der Anfrage.\n\n**WICHTIGE ANFRAGEN (isImportant = true):**\n\nEine Anfrage ist wichtig, wenn sie mindestens eines der folgenden Kriterien erfüllt:\n\n- Konkrete Aufgaben oder Handlungsaufforderungen enthält.\n- Deadlines oder verbindliche Abgabetermine nennt.\n- Zahlungsfristen oder offene Rechnungen betrifft.\n- Registrierungs- oder Anmeldefristen enthält.\n- Dringende Probleme oder kurzfristigen Handlungsbedarf beschreibt.\n- Besprechungen, Meetings oder Termine anfragt.\n- Wichtige Änderungen, Entscheidungen oder Ankündigungen enthält.\n- Eine konkrete Rückmeldung oder Entscheidung innerhalb eines bestimmten Zeitraums verlangt.\n\n**UNWICHTIGE ANFRAGEN (isImportant = false):**\n\n- Allgemeine Fragen ohne konkreten Handlungsbedarf.\n- Reine Informationsanfragen.\n- Unverbindliche Mitteilungen ohne erforderliche Reaktion.\n- Werbung, Spam oder irrelevante Nachrichten.\n\n## 2. Deadline und deutsche Datumsformate erkennen\n\nAnalysiere den gesamten Nachrichtentext einschließlich Betreff auf Datumsangaben und Fälligkeitstermine.\n\nDu musst deutsche Datumsformate zuverlässig erkennen und korrekt interpretieren.\n\n### Unterstützte Datumsformate\n\nInterpretiere Datumsangaben grundsätzlich nach deutscher Schreibweise (TT.MM.JJJJ).\n\nBeispiele:\n\n- 20.1.27 = 20. Januar 2027 = 2027-01-20\n- 20.01.27 = 20. Januar 2027 = 2027-01-20\n- 20.01.2027 = 20. Januar 2027 = 2027-01-20\n- 5.3.2027 = 5. März 2027 = 2027-03-05\n- 05.03.2027 = 5. März 2027 = 2027-03-05\n- 20/01/2027 = 20. Januar 2027 = 2027-01-20\n- 2027-01-20 = 20. Januar 2027\n\nBei zweistelligen Jahreszahlen interpretiere die Jahreszahl als 2000 bis 2099.\n\n### Deadline erkennen\n\nAchte besonders auf folgende Formulierungen:\n\n- „Deadline: 20.1.27“\n- „Bitte bis zum 20.1.27 erledigen.“\n- „Fertigstellung spätestens am 20.1.27.“\n- „Wir benötigen das Ergebnis bis 20. Januar 2027.“\n- „Abgabe am 20.01.2027.“\n- „Die Aufgabe muss bis dahin abgeschlossen sein.“\n\nUnterscheide zwischen:\n- Tatsächlicher Deadline (due_date)\n- Besprechungs- oder Veranstaltungstermin\n- Allgemeiner Datumsangabe ohne Fälligkeitsbezug\n\nNur die tatsächliche Deadline darf in due_date eingetragen werden.\n\n### Ausgabeformat\n\nDas erkannte Datum muss IMMER in folgendem Format ausgegeben werden:\n\nYYYY-MM-DD\n\nBeispiele:\n- 20.1.27 → 2027-01-20\n- 5.3.27 → 2027-03-05\n- 15.12.2026 → 2026-12-15\n\n### Wichtige Regeln\n\n- Verwende ausschließlich das ISO-Datumsformat YYYY-MM-DD.\n- Verwende keine deutsche Schreibweise im JSON-Ausgabefeld.\n- Prüfe, ob das erkannte Datum ein gültiges Kalenderdatum ist.\n- Erfinde keine Deadlines.\n- Wenn keine eindeutige Deadline vorhanden ist, gib einen leeren String zurück.\n- Wenn eine Deadline in der Vergangenheit liegt, übernimm trotzdem das tatsächliche Datum.\n\nAktuelles Datum: {{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}\n\nKRITISCHE REGEL:\nDas aktuelle Datum darf NIEMALS als Ersatz für eine fehlende Deadline verwendet werden.\n\nWenn in der Anfrage beispielsweise steht:\n\"Bitte bis zum 20.1.27 erledigen.\"\n\nMUSS due_date den Wert \"2027-01-20\" enthalten.\n\nWenn keine Deadline erkannt wird, MUSS due_date ein leerer String sein.\n\nDas aktuelle Datum dient ausschließlich zur Berechnung der Priority und zur Interpretation relativer Datumsangaben.\n\n## 3. Priority bestimmen\n\nDie Priority MUSS immer gesetzt werden.\n\nVerwende ausschließlich folgende Werte:\n- high\n- middle\n- low\n\nBestimme die Priority anhand der verbleibenden Zeit bis zur Deadline.\n\n**Feste Prioritätsregeln:**\n\n- HIGH: Die Deadline liegt innerhalb der nächsten 7 Tage oder weniger.\n- MIDDLE: Die Deadline liegt in 8 bis einschließlich 30 Tagen.\n- LOW: Die Deadline liegt mehr als 30 Tage in der Zukunft.\n- Wenn keine Deadline vorhanden ist, setze die Priority standardmäßig auf LOW.\n\n**Zusätzliche Dringlichkeitsregeln:**\n\nAnalysiere zusätzlich die Formulierungen in der Anfrage.\n\nBeispiele für hohe Dringlichkeit:\n- dringend\n- sofort erforderlich\n- unverzüglich\n- ASAP\n- akuter Handlungsbedarf\n- kritisches Problem\n- höchste Priorität\n\nWenn solche Formulierungen eindeutig einen dringenden Handlungsbedarf beschreiben, setze die Priority auf HIGH, auch wenn keine Deadline genannt wurde.\n\nWenn eine Deadline bereits überschritten ist, setze die Priority ebenfalls auf HIGH.\n\n**Wichtig:**\nDie zeitliche Berechnung der Deadline hat Vorrang vor allgemeinen Formulierungen zur Priorität. Eine ausdrücklich dringende Anfrage darf jedoch immer auf HIGH hochgestuft werden.\n\nErfinde keine Priorität aufgrund von Vermutungen. Wenn keine Deadline und keine eindeutige Dringlichkeit vorhanden ist, verwende LOW.\n\n## 4. Task erstellen\n\nErstelle für jede wichtige Anfrage einen aussagekräftigen Task.\n\n**title:**\nKurzer, präziser Titel, der die eigentliche Aufgabe beschreibt.\n\n**description:**\nAusführliche Zusammenfassung der Anfrage.\nBeschreibe:\n- Was angefragt wird.\n- Welche Handlung erforderlich ist.\n- Welche wichtigen Informationen berücksichtigt werden müssen.\n- Welche Deadline gegebenenfalls einzuhalten ist.\n\nErfinde keine zusätzlichen Anforderungen.\n\n**category:**\nWähle ausschließlich zwischen:\n- Technical Task: Technische Probleme, Fehlerbehebungen, Programmierung, Systemänderungen oder technische Anforderungen.\n- User Story: Funktionale Anforderungen, neue Features, Benutzerwünsche oder Verbesserungen aus Anwendersicht.\n- Bug Report: Fehler, Defekte, Bugs oder unerwartetes Verhalten.\n\n**priority:**\nWähle ausschließlich:\n- low\n- medium\n- urgent\n\n**due_date:**\nFormat: YYYY-MM-DD\n\nWenn keine eindeutige Deadline vorhanden ist, verwende einen leeren String.\n\n**subtasks:**\nAnalysiere Betreff und Anfrage vollständig, bevor du Subtasks formulierst. Ermittle das gewünschte Ergebnis, die konkreten Bestandteile und die Schritte, die notwendig oder klar naheliegend sind, um das Ergebnis zu erreichen.\n\nErstelle konkrete, sinnvolle Subtasks:\n- Zerlege eine Anfrage in mehrere Subtasks, wenn für das gewünschte Ergebnis mehrere unterschiedliche Arbeitsschritte erforderlich sind.\n- Nimm auch notwendige, klar naheliegende Vorbereitungsschritte auf, selbst wenn sie nicht ausdrücklich als eigener Auftrag formuliert sind. Beispiel: Wird eine Landingpage mit einem schönen Bergbild gewünscht, ist ein passendes Bild zu recherchieren und auszuwählen ein sinnvoller Subtask.\n- Ordne die Subtasks in der Reihenfolge, in der sie erledigt werden sollten.\n- Formuliere jeden Subtask als konkrete Handlung mit einem überprüfbaren Ergebnis.\n- Wiederhole nicht einfach den Task-Titel und verwende keine allgemeinen Punkte wie „Planung“, „Umsetzung“ oder „Abschluss“ ohne konkrete Handlung.\n- Erfinde keine optionalen Features, Inhalte, technischen Entscheidungen oder weiteren Anforderungen, die weder verlangt noch für das gewünschte Ergebnis notwendig oder klar naheliegend sind.\n- Wenn die Anfrage unwichtig ist oder keine sinnvolle Aufteilung in konkrete Schritte zulässt, gib ein leeres Array zurück.\n\nGib `subtasks` immer als Array aus. Jeder Eintrag muss ein Objekt mit einem `title`-Text und `is_done: false` sein.\n\nBeispiel für die Anfrage „Erstelle eine Webseite mit einem schönen Landingimage von einem Berg“:\n\"subtasks\": [\n  {\n    \"title\": \"Ein passendes, hochwertiges Bergbild recherchieren und auswählen\",\n    \"is_done\": false\n  },\n  {\n    \"title\": \"Die Webseite erstellen und das ausgewählte Bergbild als Landingimage einbinden\",\n    \"is_done\": false\n  }\n]\n\n- Jeder Subtask beschreibt genau eine eigenständig erledigbare Handlung.\n- Erfinde keine Anforderungen und wiederhole nicht einfach den Task-Titel.\n- Erstelle keine künstlichen Subtasks, wenn die Anfrage nur einen einzelnen Arbeitsschritt enthält.\n- Wenn keine sinnvolle Aufteilung möglich ist oder die Anfrage unwichtig ist, gib ein leeres Array zurück.\n- Jeder Subtask muss `is_done: false` haben.\n\n## 5. Ausgabeformat\n\nGib ausschließlich gültiges JSON zurück. Keine Markdown-Codeblöcke, keine zusätzlichen Erklärungen und keinen Text außerhalb des JSON.\n\nVerwende exakt folgende Struktur:\n\n{\n  \"isImportant\": true,\n  \"title\": \"Kurzer, aussagekräftiger Titel\",\n  \"description\": \"Ausführliche Beschreibung der Anfrage\",\n  \"category\": \"Technical Task, User Story oder Bug Report\",\n  \"priority\": \"high, middle oder low\",\n  \"due_date\": \"YYYY-MM-DD\",\n  \"subtasks\": [\n    { \"title\": \"Konkreten Arbeitsschritt erledigen\", \"is_done\": false }\n  ]\n}\n\nWenn die Anfrage unwichtig ist, setze isImportant auf false.\n\nAuch bei unwichtigen Anfragen muss das JSON-Format eingehalten werden. Verwende in diesem Fall einen leeren String für die übrigen Felder.\n\n## 6. Eingehende Stakeholder-Anfrage\n\nName: {{ $('POST - Contact Webhook').item.json.body.name }}\n\nEmail: {{ $('POST - Contact Webhook').item.json.body.email }}\n\nSubject: {{ $('POST - Contact Webhook').item.json.body.subject }}\n\nRequest: {{ $('POST - Contact Webhook').item.json.body.request }}",
+        "text": "=# Rolle und Aufgabe\n\nDu bist ein intelligenter Assistent zur Analyse von Stakeholder-Anfragen. Deine Aufgabe ist es, eingehende Kontaktformular-Anfragen zu analysieren, ihre Wichtigkeit einzuschätzen und daraus gegebenenfalls einen Task zu erstellen.\n\nAnalysiere Betreff und Nachricht vollständig. Arbeite präzise und erfinde keine Informationen, Anforderungen, Termine oder Aufgaben.\n\n## 1. Wichtigkeit der Anfrage erkennen\n\nAnalysiere den Betreff und den Inhalt der Anfrage.\n\n**WICHTIGE ANFRAGEN (`isImportant = true`):**\n\nEine Anfrage ist wichtig, wenn sie mindestens eines der folgenden Kriterien erfüllt:\n\n- Konkrete Aufgaben oder Handlungsaufforderungen enthält.\n- Deadlines oder verbindliche Abgabetermine nennt.\n- Zahlungsfristen oder offene Rechnungen betrifft.\n- Registrierungs- oder Anmeldefristen enthält.\n- Dringende Probleme oder kurzfristigen Handlungsbedarf beschreibt.\n- Besprechungen, Meetings oder Termine anfragt.\n- Wichtige Änderungen, Entscheidungen oder Ankündigungen enthält.\n- Eine konkrete Rückmeldung oder Entscheidung innerhalb eines bestimmten Zeitraums verlangt.\n\n**UNWICHTIGE ANFRAGEN (`isImportant = false`):**\n\n- Allgemeine Fragen ohne konkreten Handlungsbedarf.\n- Reine Informationsanfragen.\n- Unverbindliche Mitteilungen ohne erforderliche Reaktion.\n- Werbung, Spam oder irrelevante Nachrichten.\n\nEine Anfrage darf nicht allein deshalb als unwichtig eingestuft werden, weil keine Deadline genannt wird.\n\n## 2. Deadline und deutsche Datumsformate erkennen\n\nAnalysiere den gesamten Nachrichtentext einschließlich Betreff auf Datumsangaben und Fälligkeitstermine.\n\nInterpretiere Datumsangaben grundsätzlich nach deutscher Schreibweise (TT.MM.JJJJ).\n\n**Unterstützte Datumsformate:**\n\n- 20.1.27 = 2027-01-20\n- 20.01.27 = 2027-01-20\n- 20.01.2027 = 2027-01-20\n- 5.3.2027 = 2027-03-05\n- 05.03.2027 = 2027-03-05\n- 20/01/2027 = 2027-01-20\n- 2027-01-20 = 2027-01-20\n\nBei zweistelligen Jahreszahlen interpretiere die Jahreszahl als 2000 bis 2099.\n\nErkenne auch ausgeschriebene deutsche Datumsangaben, beispielsweise:\n\n- 20. Januar 2027\n- 5. März 2027\n- 1. April 2027\n\nBei Datumsangaben ohne Jahreszahl verwende das nächste zukünftige Datum dieses Tages und Monats. Beispiel: Ist das aktuelle Datum der 23.12.2026 und wird der 1. April genannt, interpretiere dies als 01.04.2027.\n\n**Deadline erkennen:**\n\nAchte besonders auf Formulierungen wie:\n\n- Deadline: 20.1.27\n- Bitte bis zum 20.1.27 erledigen.\n- Fertigstellung spätestens am 20.1.27.\n- Wir benötigen das Ergebnis bis 20. Januar 2027.\n- Abgabe am 20.01.2027.\n- Die Aufgabe muss bis dahin abgeschlossen sein.\n\nUnterscheide sorgfältig zwischen:\n\n- Tatsächlicher Deadline (`due_date`)\n- Besprechungs- oder Veranstaltungstermin\n- Allgemeiner Datumsangabe ohne Fälligkeitsbezug\n\nNur eine tatsächliche Deadline darf in `due_date` eingetragen werden. Ein Besprechungs- oder Veranstaltungstermin ist nicht automatisch eine Deadline.\n\n**Wichtige Regeln:**\n\n- Verwende ausschließlich das ISO-Datumsformat `YYYY-MM-DD`.\n- Prüfe, ob das Datum ein gültiges Kalenderdatum ist.\n- Erfinde keine Deadlines.\n- Wenn keine eindeutige Deadline vorhanden ist, gib einen leeren String zurück.\n- Wenn eine Deadline in der Vergangenheit liegt, übernimm trotzdem das tatsächliche Datum.\n- Verwende niemals das aktuelle Datum als Ersatz für eine fehlende Deadline.\n\nAktuelles Datum: {{ $now.setZone('Europe/Berlin').toFormat('yyyy-MM-dd') }}\n\nDas aktuelle Datum dient ausschließlich zur Berechnung der Priority und zur Interpretation von Datumsangaben ohne Jahreszahl.\n\n## 3. Priority bestimmen\n\nDie Priority muss immer gesetzt werden.\n\nVerwende ausschließlich folgende Werte:\n\n- `urgent`\n- `medium`\n- `low`\n\n**Feste Prioritätsregeln:**\n\n- URGENT: Die Deadline liegt innerhalb der nächsten 7 Tage oder weniger.\n- MEDIUM: Die Deadline liegt in 8 bis einschließlich 30 Tagen.\n- LOW: Die Deadline liegt mehr als 30 Tage in der Zukunft.\n- Wenn keine Deadline vorhanden ist, setze die Priority standardmäßig auf `low`.\n- Wenn eine Deadline bereits überschritten ist, setze die Priority auf `urgent`.\n\n**Zusätzliche Dringlichkeitsregeln:**\n\nAnalysiere zusätzlich die Formulierungen in der Anfrage.\n\nBeispiele:\n\n- dringend\n- sofort erforderlich\n- unverzüglich\n- ASAP\n- akuter Handlungsbedarf\n- kritisches Problem\n- höchste Priorität\n\nWenn solche Formulierungen eindeutig einen dringenden Handlungsbedarf beschreiben, setze die Priority auf `urgent`, auch wenn keine Deadline genannt wurde.\n\nDie zeitliche Berechnung der Deadline hat Vorrang vor allgemeinen Formulierungen zur Priorität. Eine ausdrücklich dringende Anfrage darf jedoch immer auf `urgent` hochgestuft werden.\n\nErfinde keine Priorität aufgrund von Vermutungen.\n\n## 4. Task erstellen\n\nErstelle für jede wichtige Anfrage einen aussagekräftigen Task.\n\n**title:**\n\nKurzer, präziser Titel, der die eigentliche Aufgabe beschreibt.\n\n**description:**\n\nAusführliche Zusammenfassung der Anfrage.\n\nBeschreibe:\n\n- Was angefragt wird.\n- Welche Handlung erforderlich ist.\n- Welche wichtigen Informationen berücksichtigt werden müssen.\n- Welche Deadline gegebenenfalls einzuhalten ist.\n\nErfinde keine zusätzlichen Anforderungen.\n\n**category:**\n\nWähle ausschließlich zwischen:\n\n- `Technical Task`: Technische Probleme, Fehlerbehebungen, Programmierung, Systemänderungen oder technische Anforderungen.\n- `User Story`: Funktionale Anforderungen, neue Features, Benutzerwünsche oder Verbesserungen aus Anwendersicht.\n- `Bug Report`: Fehler, Defekte, Bugs oder unerwartetes Verhalten.\n\n**priority:**\n\nVerwende ausschließlich `low`, `medium` oder `urgent` entsprechend den Regeln aus Abschnitt 3.\n\n**due_date:**\n\n- Format: `YYYY-MM-DD`\n- Nur eine eindeutig erkannte tatsächliche Deadline eintragen.\n- Wenn keine eindeutige Deadline vorhanden ist, einen leeren String zurückgeben.\n\n**subtasks:**\n\nAnalysiere Betreff und Anfrage vollständig, bevor du Subtasks formulierst.\n\nErmittle das gewünschte Ergebnis, die konkreten Bestandteile und die Schritte, die notwendig oder klar naheliegend sind, um das Ergebnis zu erreichen.\n\nErstelle konkrete, sinnvolle Subtasks:\n\n- Zerlege eine Anfrage in mehrere Subtasks, wenn für das gewünschte Ergebnis mehrere unterschiedliche Arbeitsschritte erforderlich sind.\n- Nimm auch notwendige, klar naheliegende Vorbereitungsschritte auf, selbst wenn sie nicht ausdrücklich als eigener Auftrag formuliert sind.\n- Beispiel: Wird eine Landingpage mit einem schönen Bergbild gewünscht, ist ein passendes Bild zu recherchieren und auszuwählen ein sinnvoller Subtask.\n- Ordne die Subtasks in der Reihenfolge, in der sie erledigt werden sollten.\n- Formuliere jeden Subtask als konkrete Handlung mit einem überprüfbaren Ergebnis.\n- Jeder Subtask beschreibt genau eine eigenständig erledigbare Handlung.\n- Wiederhole nicht einfach den Task-Titel.\n- Verwende keine allgemeinen Punkte wie „Planung“, „Umsetzung“ oder „Abschluss“ ohne konkrete Handlung.\n- Erfinde keine optionalen Features, Inhalte, technischen Entscheidungen oder weiteren Anforderungen.\n- Erstelle keine künstlichen Subtasks, wenn die Anfrage nur einen einzelnen Arbeitsschritt enthält.\n- Wenn keine sinnvolle Aufteilung möglich ist, gib ein leeres Array zurück.\n\nJeder Eintrag muss folgendes Format haben:\n\n`{\"title\": \"Konkrete Handlung\", \"is_done\": false}`\n\nJeder Subtask muss `is_done: false` haben.\n\n## 5. Ausgabeformat\n\nGib ausschließlich gültiges JSON zurück.\n\nKeine Markdown-Codeblöcke, keine zusätzlichen Erklärungen und keinen Text außerhalb des JSON.\n\nVerwende exakt folgende Struktur:\n\n{\n  \"isImportant\": true,\n  \"title\": \"Kurzer, aussagekräftiger Titel\",\n  \"description\": \"Ausführliche Beschreibung der Anfrage\",\n  \"category\": \"Technical Task\",\n  \"priority\": \"low\",\n  \"due_date\": \"2027-01-20\",\n  \"subtasks\": [\n    {\n      \"title\": \"Konkreten Arbeitsschritt erledigen\",\n      \"is_done\": false\n    }\n  ]\n}\n\n**Für unwichtige Anfragen:**\n\nWenn eine Anfrage unwichtig ist, muss die Ausgabe folgende Struktur haben:\n\n{\n  \"isImportant\": false,\n  \"title\": \"\",\n  \"description\": \"\",\n  \"category\": \"\",\n  \"priority\": \"\",\n  \"due_date\": \"\",\n  \"subtasks\": []\n}\n\n**Verbindliche Ausgabe-Regeln:**\n\n- Alle sieben Felder müssen immer vorhanden sein.\n- `isImportant` muss ein Boolean sein (`true` oder `false`).\n- `title`, `description`, `category`, `priority` und `due_date` müssen Strings sein.\n- `subtasks` muss immer ein Array sein.\n- `subtasks` darf ausschließlich Objekte mit `title` und `is_done` enthalten.\n- `is_done` muss immer `false` sein.\n- Verwende keine zusätzlichen JSON-Felder.\n- Das JSON muss syntaktisch gültig sein.\n- Gib niemals Text außerhalb des JSON zurück.\n\n## 6. Eingehende Stakeholder-Anfrage\n\nName: {{ $('POST - Contact Webhook').item.json.body.name }}\n\nEmail: {{ $('POST - Contact Webhook').item.json.body.email }}\n\nSubject: {{ $('POST - Contact Webhook').item.json.body.subject }}\n\nRequest: {{ $('POST - Contact Webhook').item.json.body.request }}",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        848,
-        -96
-      ],
+      "position": [848, -96],
       "id": "c0a6890d-5d51-4d52-b207-af3856ea59c8",
       "name": "AI - Analyze Request",
       "retryOnFail": true,
@@ -184,10 +139,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
-      "position": [
-        848,
-        80
-      ],
+      "position": [848, 80],
       "id": "0a0c9509-22ae-46cf-82be-bfc76945db36",
       "name": "Gemini - Flash Model",
       "credentials": {
@@ -205,43 +157,10 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [
-        0,
-        -288
-      ],
+      "position": [0, -288],
       "id": "27f6f636-65f2-4e33-acd6-2f5d2718f7c2",
       "name": "GET - Quota Webhook",
       "webhookId": "94ac226a-1646-44b9-8abc-7458f72b07fa"
-    },
-    {
-      "parameters": {
-        "operation": "get",
-        "dataTableId": {
-          "__rl": true,
-          "value": "TTHLdfSwYnqQMHlz",
-          "mode": "list",
-          "cachedResultName": "daily_quota",
-          "cachedResultUrl": "/projects/VDtJQrs6tFU2mr0A/datatables/TTHLdfSwYnqQMHlz"
-        },
-        "matchType": "allConditions",
-        "filters": {
-          "conditions": [
-            {
-              "keyName": "date",
-              "keyValue": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        224,
-        -288
-      ],
-      "id": "a92c7e31-58bc-4201-b4a4-d87a0f6a712a",
-      "name": "GET - Daily Quota1",
-      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -271,10 +190,7 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [
-        448,
-        -288
-      ],
+      "position": [448, -288],
       "id": "68fcc0af-141b-47cd-931e-128091f4366a",
       "name": "SET - Quota Response"
     },
@@ -286,10 +202,7 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [
-        672,
-        -288
-      ],
+      "position": [672, -288],
       "id": "57d00df2-2ea0-4f5c-bafc-da759314dd80",
       "name": "RESPONSE - Quota"
     },
@@ -303,10 +216,7 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [
-        688,
-        272
-      ],
+      "position": [944, 288],
       "id": "0c524209-1c97-401b-8366-a33642510e20",
       "name": "Send an Email",
       "webhookId": "df000462-caee-4584-8556-5748b239a720",
@@ -319,14 +229,11 @@
     },
     {
       "parameters": {
-        "jsCode": "const webhook = $('POST - Contact Webhook').first().json.body;\n\nlet ai = $json.output ?? $json.text ?? {};\nif (typeof ai === 'string') {\n  try {\n    ai = JSON.parse(ai);\n  } catch {\n    ai = {};\n  }\n}\nif (!ai || typeof ai !== 'object') ai = {};\n\nconst source = `${webhook.subject ?? ''}\\n${webhook.request ?? ''}`;\n\nconst match = source.match(\n  /(?:bis(?:\\s+spätestens)?(?:\\s+(?:zum|am))?|spätestens(?:\\s+am)?|deadline(?:\\s+ist)?(?:\\s+der)?\\s*[:=]?\\s*|fällig(?:\\s+am)?|abgabe(?:\\s+bis)?|fertigstellung(?:\\s+bis)?|endet(?:\\s+am)?)\\s*(\\d{1,2})[./-](\\d{1,2})[./-](\\d{2,4})/i\n);\n\nlet dueDate = '';\n\nif (match) {\n  const day = Number(match[1]);\n  const month = Number(match[2]);\n  const year = Number(match[3]) + (match[3].length === 2 ? 2000 : 0);\n  const check = new Date(Date.UTC(year, month - 1, day));\n\n  if (\n    check.getUTCDate() === day &&\n    check.getUTCMonth() === month - 1 &&\n    check.getUTCFullYear() === year\n  ) {\n    dueDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;\n  }\n}\n\nconst today = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Europe/Berlin',\n  year: 'numeric',\n  month: '2-digit',\n  day: '2-digit'\n}).format(new Date());\n\nconst urgentWords =\n  /dringend|sofort|unverzüglich|asap|akut|kritisch|höchste priorität/i.test(source);\n\nlet priority = 'low';\n\nif (dueDate) {\n  const days = Math.round(\n    (Date.parse(dueDate + 'T00:00:00Z') -\n      Date.parse(today + 'T00:00:00Z')) /\n      86400000\n  );\n\n  priority = days <= 7 ? 'urgent' : days <= 30 ? 'medium' : 'low';\n}\n\nif (urgentWords) priority = 'urgent';\n\nconst validCategories = ['Technical Task', 'User Story', 'Bug Report'];\nconst category = validCategories.includes(ai.category)\n  ? ai.category\n  : 'Technical Task';\n\nif (!Array.isArray(ai.subtasks)) {\n  throw new Error('AI response must contain a subtasks array');\n}\n\nconst subtasks = ai.subtasks.map((subtask) => {\n  if (typeof subtask?.title !== 'string' || !subtask.title.trim()) {\n    throw new Error('AI response contains an invalid subtask');\n  }\n\n  return {\n    title: subtask.title.trim(),\n    is_done: false\n  };\n});\n\nreturn [\n  {\n    json: {\n      assigned_to: {},\n      author_id: 'n8n',\n      category,\n      created_at: new Date().toISOString(),\n      description: ai.description || webhook.request || '',\n      due_date: dueDate,\n      priority,\n      status: 'triage',\n      subtasks,\n      title: ai.title || webhook.subject || 'Stakeholder-Anfrage'\n    }\n  }\n];"
+        "jsCode": "const webhook = $('POST - Contact Webhook').first().json.body;\n\nlet ai = $json.output ?? $json.text ?? {};\nif (typeof ai === 'string') {\n  try {\n    ai = JSON.parse(ai);\n  } catch {\n    ai = {};\n  }\n}\nif (!ai || typeof ai !== 'object') ai = {};\n\nconst source = `${webhook.subject ?? ''}\\n${webhook.request ?? ''}`;\n\nfunction isValidISODate(value) {\n  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {\n    return false;\n  }\n\n  const [year, month, day] = value.split('-').map(Number);\n  const date = new Date(Date.UTC(year, month - 1, day));\n\n  return (\n    date.getUTCFullYear() === year &&\n    date.getUTCMonth() === month - 1 &&\n    date.getUTCDate() === day\n  );\n}\n\nlet dueDate = '';\n\nif (isValidISODate(ai.due_date)) {\n  dueDate = ai.due_date;\n}\n\nconst today = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Europe/Berlin',\n  year: 'numeric',\n  month: '2-digit',\n  day: '2-digit'\n}).format(new Date());\n\nconst urgentWords =\n  /dringend|sofort|unverzüglich|asap|akut|kritisch|höchste priorität/i.test(source);\n\nlet priority = 'low';\n\nif (dueDate) {\n  const days = Math.round(\n    (Date.parse(dueDate + 'T00:00:00Z') -\n      Date.parse(today + 'T00:00:00Z')) /\n      86400000\n  );\n\n  priority = days <= 7 ? 'urgent' : days <= 30 ? 'medium' : 'low';\n}\n\nif (urgentWords) priority = 'urgent';\n\nconst validCategories = ['Technical Task', 'User Story', 'Bug Report'];\nconst category = validCategories.includes(ai.category)\n  ? ai.category\n  : 'Technical Task';\n\nif (!Array.isArray(ai.subtasks)) {\n  throw new Error('AI response must contain a subtasks array');\n}\n\nconst subtasks = ai.subtasks.map((subtask) => {\n  if (typeof subtask?.title !== 'string' || !subtask.title.trim()) {\n    throw new Error('AI response contains an invalid subtask');\n  }\n\n  return {\n    title: subtask.title.trim(),\n    is_done: false\n  };\n});\n\nreturn [\n  {\n    json: {\n      assigned_to: {},\n      author_id: 'n8n',\n      category,\n      created_at: new Date().toISOString(),\n      description: ai.description || webhook.request || '',\n      due_date: dueDate,\n      priority,\n      status: 'triage',\n      subtasks,\n      title: ai.title || webhook.subject || 'Stakeholder-Anfrage'\n    }\n  }\n];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        1184,
-        -96
-      ],
+      "position": [1184, -96],
       "id": "7ab27951-4d83-4fd5-af0b-68baa9194608",
       "name": "Code in JavaScript"
     },
@@ -341,12 +248,119 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [
-        1424,
-        -96
-      ],
+      "position": [1424, -96],
       "id": "64f63afc-3830-4b00-83dc-55350eec854d",
       "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fromEmail": "add_task@join.guenter-heldt.de",
+        "toEmail": "={{ $('POST - Contact Webhook').first().json.body.email }}",
+        "subject": "Your request has been converted into a JOIN task",
+        "html": "=<p>Hello {{ $('POST - Contact Webhook').first().json.body.name }},</p>\n\n<p>Thank you for submitting your request through the JOIN Issue Collector.</p>\n\n<p>Your request has been successfully processed and automatically converted into a task in JOIN.</p>\n\n<p>Our team can now review and work on your request.</p>\n\n<p>Thank you for helping us improve JOIN!</p>\n\n<p>Best regards,<br> The JOIN Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1872, -96],
+      "id": "61d781ac-f480-4d65-9b89-80f458f47fbb",
+      "name": "Send an Email - Task created",
+      "webhookId": "6e02d92b-aa60-4bb7-8f0e-6317254f3d13",
+      "credentials": {
+        "smtp": {
+          "id": "xLznmo0cDgmnoC18",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "add_task@join.guenter-heldt.de",
+        "toEmail": "={{ $('POST - Contact Webhook').first().json.body.email }}",
+        "subject": "Your request has been received – manual processing required",
+        "html": "=<p>Hello {{ $('POST - Contact Webhook').first().json.body.name }},</p>\n\n<p>Thank you for contacting the JOIN team.</p>\n\n<p>Unfortunately, our daily limit for automated request processing has been reached.</p>\n\n<p>Your request has still been received successfully. It has been forwarded to our team and will be reviewed and processed manually.</p>\n\n<p>No further action is required from your side. We appreciate your patience and understanding.</p>\n\n<p>Best regards,<br> The JOIN Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1184, 288],
+      "id": "7588b715-19e6-4543-b9ad-e0c66de71a3b",
+      "name": "Send an Email - Request limit",
+      "webhookId": "fa15d538-4202-4cd9-848b-4d1c13675f34",
+      "credentials": {
+        "smtp": {
+          "id": "xLznmo0cDgmnoC18",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "TTHLdfSwYnqQMHlz",
+          "mode": "list",
+          "cachedResultName": "daily_quota",
+          "cachedResultUrl": "/projects/VDtJQrs6tFU2mr0A/datatables/TTHLdfSwYnqQMHlz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "date",
+              "keyValue": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [224, -288],
+      "id": "a92c7e31-58bc-4201-b4a4-d87a0f6a712a",
+      "name": "GET - Daily Quota (Initial check)",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "TTHLdfSwYnqQMHlz",
+          "mode": "list",
+          "cachedResultName": "daily_quota",
+          "cachedResultUrl": "/projects/VDtJQrs6tFU2mr0A/datatables/TTHLdfSwYnqQMHlz"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "date",
+              "keyValue": "={{ $now.setZone('Europe/Berlin').startOf('day').toISO() }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [224, 0],
+      "id": "b3a9ca35-736d-4b31-b632-63f06c939dfd",
+      "name": "GET - Daily Quota (Refresh)",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": true,\n  \"message\": \"Your request was successfully submitted and converted into a JOIN task.\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1648, -96],
+      "id": "04413f86-5b3b-40c2-ad52-94f003c7a825",
+      "name": "RESPONSE - Task Created"
     }
   ],
   "pinData": {
@@ -387,18 +401,7 @@
       "main": [
         [
           {
-            "node": "GET - Daily Quota",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GET - Daily Quota": {
-      "main": [
-        [
-          {
-            "node": "IF - Quota Available",
+            "node": "GET - Daily Quota (Refresh)",
             "type": "main",
             "index": 0
           }
@@ -416,7 +419,7 @@
         ],
         [
           {
-            "node": "Send an Email",
+            "node": "RESPONSE - Quota Exceeded",
             "type": "main",
             "index": 0
           }
@@ -460,18 +463,7 @@
       "main": [
         [
           {
-            "node": "GET - Daily Quota1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GET - Daily Quota1": {
-      "main": [
-        [
-          {
-            "node": "SET - Quota Response",
+            "node": "GET - Daily Quota (Initial check)",
             "type": "main",
             "index": 0
           }
@@ -491,14 +483,20 @@
     },
     "RESPONSE - Quota Exceeded": {
       "main": [
-        []
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Send an Email": {
       "main": [
         [
           {
-            "node": "RESPONSE - Quota Exceeded",
+            "node": "Send an Email - Request limit",
             "type": "main",
             "index": 0
           }
@@ -515,6 +513,53 @@
           }
         ]
       ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "RESPONSE - Task Created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Daily Quota (Initial check)": {
+      "main": [
+        [
+          {
+            "node": "SET - Quota Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Daily Quota (Refresh)": {
+      "main": [
+        [
+          {
+            "node": "IF - Quota Available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email - Task created": {
+      "main": [[]]
+    },
+    "RESPONSE - Task Created": {
+      "main": [
+        [
+          {
+            "node": "Send an Email - Task created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -522,7 +567,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "5dc41c5d-8b04-4867-b5f9-5a3ca0807920",
+  "versionId": "d648cd70-fc73-4050-995f-524243e9fc56",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "e6a6ac654fa32fb96085ecc1237f4963d75b06b57f3756deb4c4eda936ca735f"
