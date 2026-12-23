@@ -28,7 +28,7 @@ function updateFieldValidation(input, error, message) {
  * @returns {void}
  */
 function validateRequestEmail() {
-  updateFieldValidation(emailInput, emailError, "Please enter a valid email address.");
+  updateFieldValidation(emailInput, emailError, "Please enter a valid email.");
 }
 
 /**
