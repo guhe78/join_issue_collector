@@ -237,7 +237,7 @@ body.logo-early .login-logo {
   position: absolute;
   left: 10px;
   color: red;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .checkbox-warning {
@@ -366,5 +366,58 @@ body.logo-early .login-logo {
 @media (max-width: 350px) {
   .back-btn {
     left: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  body.login-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "logo" "card" "signup" "footer";
+    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+    justify-items: center;
+    align-items: stretch;
+    justify-content: stretch;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    overflow-y: auto;
+  }
+
+  .login-page .login-wrapper {
+    display: contents;
+  }
+
+  .login-page .login-logo {
+    grid-area: logo;
+    position: static;
+    justify-self: start;
+    width: 64px;
+    height: auto;
+    max-height: none;
+  }
+
+  .login-page .login-card {
+    grid-area: card;
+    order: 0;
+    justify-self: center;
+    align-self: center;
+    margin: 24px 0;
+  }
+
+  .login-page .top-bar {
+    grid-area: signup;
+    order: 0;
+    padding: 0 0 24px;
+  }
+
+  .login-page .footer-links {
+    grid-area: footer;
+    position: static;
+    order: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
   }
 }
