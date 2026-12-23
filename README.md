@@ -1,6 +1,6 @@
 # Join Issue Collector
 
-Join ist ein webbasiertes Aufgabenmanagement-Projekt, das im Rahmen eines Gruppenprojekts entstanden ist. Diese Anwendung bietet eine gemeinsame Oberflaeche, um Aufgaben und Kontakte zu verwalten. Die Anwedung wurde zu Join - Issue Collector erweitert. Es können Task per Email hinzugefügt werden. Das hinzufügen wird mittels n8n und einer KI realisiert.
+Join ist ein webbasiertes Aufgabenmanagement-Projekt, das im Rahmen eines Gruppenprojekts entstanden ist. Die Anwendung verwaltet Aufgaben und Kontakte. Mit Join Issue Collector können Stakeholder über ein Formular zusätzliche Anfragen einreichen. Diese werden bis zum täglichen KI-Limit automatisch durch n8n und eine KI als Aufgaben in Firebase angelegt.
 
 ## Funktionen
 
@@ -8,42 +8,57 @@ Join ist ein webbasiertes Aufgabenmanagement-Projekt, das im Rahmen eines Gruppe
 - Aufgaben erstellen, bearbeiten und nach Status auf dem Board organisieren
 - Kontakte verwalten und Aufgaben Personen zuweisen
 - Zusammenfassung der Aufgaben auf der Uebersichtsseite
-- Hinzufügen von Aufgaben per Email mittels KI
+- Einreichen von Stakeholder-Anfragen über ein eigenes Formular
+- Automatische Erfassung von Aufgaben per n8n und KI
+- Manuelle Weiterleitung über E-Mail nach Erreichen des täglichen KI-Limits
+- Anzeige des verbleibenden beziehungsweise verwendeten täglichen KI-Kontingents
 
 ## Technologie
 
 - HTML
 - CSS
 - JavaScript
-- Supabase als vorgesehene Datenbank fuer die E-Mail-Task-Erweiterung
-- n8n und KI fuer die automatisierte Verarbeitung von E-Mail-Anfragen
+- Firebase Realtime Database für Aufgaben, Kontakte und Benutzerdaten
+- n8n und Google Gemini für die automatische Verarbeitung von Stakeholder-Anfragen
 
-## Geplante Erweiterung: Aufgaben per E-Mail
+## Erweiterung: Stakeholder-Anfragen
 
-Nutzer sollen Aufgaben direkt per E-Mail anlegen koennen. Eine eingehende E-Mail wird automatisiert mit n8n und KI verarbeitet. Die erkannten Aufgabeninformationen werden anschliessend als Task in Supabase gespeichert und stehen in der Anwendung zur Verfuegung.
+Stakeholder können über die Startseite beziehungsweise die Seite `pages/issue_collector/stakeholder.html` eine Anfrage erstellen. Das Formular sammelt Name, E-Mail-Adresse, Betreff und Nachricht.
 
-Pro Nutzer sind maximal 10 E-Mail-Anfragen pro Tag erlaubt. Weitere Anfragen werden abgelehnt, sobald dieses Tageslimit erreicht ist.
+Pro Tag sind maximal 10 KI-Anfragen erlaubt. Die Anzeige zeigt die bereits verwendeten KI-Anfragen. Anfragen nach Erreichen des Limits werden nicht als KI-Aufgabe erstellt, sondern per E-Mail manuell an das Team weitergeleitet.
 
-Der Ablauf ist vorgesehen als:
+Der Ablauf ist:
 
-1. Nutzer sendet eine E-Mail mit einem Aufgabenwunsch.
-2. n8n nimmt die Anfrage entgegen und startet den Automationsablauf.
-3. Eine KI extrahiert die Aufgabeninformationen aus dem E-Mail-Text.
-4. Die Anfrage wird geprueft, insbesondere auf das Tageslimit von 10 Anfragen.
-5. Bei gueltiger Anfrage wird die Aufgabe in Supabase gespeichert.
+1. Ein Stakeholder sendet das Formular an den Webhook `join_issue`.
+2. n8n prüft den täglichen Zähler in der n8n Data Table `daily_quota`.
+3. Solange das Limit nicht erreicht ist, analysiert Gemini Betreff und Nachricht.
+4. Die erkannte Aufgabe wird mit Status `triage` in Firebase gespeichert.
+5. Nach Erreichen des Limits sendet n8n die Anfrage per E-Mail an das Team.
 
-Die E-Mail-Automation ist eine Erweiterung des Projekts und muss eingerichtet werden. Dazu gehoeren der n8n-Workflow, die KI-Anbindung, die Supabase-Verbindung sowie eine zuverlaessige Umsetzung des Tageslimits.
+Die Automatisierung muss separat eingerichtet werden. Dazu gehören der n8n-Workflow, die Gemini-Anbindung, SMTP für E-Mails, die Firebase-Verbindung und die n8n Data Table für das tägliche Limit.
 
 ## Projektstruktur
 
 - `index.html`: Anmeldung und Einstieg in die Anwendung
 - `pages/`: Seiten fuer Board, Aufgaben, Kontakte, Uebersicht und weitere Inhalte
+- `pages/issue_collector/`: Seiten für Stakeholder-Anfragen
 - `scripts/`: Anwendungslogik, UI, Services und Hilfsfunktionen
+- `scripts/issue_collector/`: Formulardaten, Quotenanzeige und Stakeholder-Logik
+- `scripts/ui/templates/issue_collector/`: Templates der Stakeholder-Seite
 - `styles/` und `style.css`: Layout und Gestaltung
+- `styles/issue_collector/`: Styles für Formular und Stakeholder-Seiten
 - `assets/`: Bilder, Schriften und Favicons
+- `n8n/`: exportierter n8n-Workflow für Analyse, Quota und E-Mail-Weiterleitung
 
 ## Starten
 
 Das Frontend besteht aus statischen HTML-, CSS- und JavaScript-Dateien. Oeffne das Projekt ueber einen lokalen Webserver, damit Seiten und Skripte korrekt geladen werden. Fuer die laufende Anwendung muessen ausserdem die benoetigten Backend-Konfigurationen eingerichtet sein.
 
-Die Anzeige der verfuegbaren KI-Anfragen und die Summary-Card „Email requests“ verwenden den n8n-Webhook `quota` neben dem in `config.js` konfigurierten `join_issue`-Webhook. Die Card zeigt die genutzten KI-Anfragen (maximal 10), nicht die danach manuell weitergeleiteten Anfragen. Den Workflow aus `n8n/Contact Form - AI Request Analysis.json` in n8n importieren und veroeffentlichen; fuer den dauerhaften Betrieb die Produktions-URL in `config.js` verwenden. Die Anzeigen werden beim Oeffnen und danach alle 30 Sekunden aktualisiert.
+Die n8n-Konfiguration wird in `config.js` gepflegt:
+
+- `WEBHOOK_URL`: Produktions-URL des Webhooks `join_issue`
+- `QUOTA_URL`: Produktions-URL des Webhooks `quota`
+
+Importiere `n8n/Contact Form - AI Request Analysis.json` in n8n, hinterlege dort die eigenen Gemini-, SMTP- und Firebase-Zugangsdaten und veröffentliche beide Webhooks. Passe anschließend die Produktions-URLs in `config.js` an.
+
+Die Stakeholder-Seite und die Summary-Card `Email requests` laden den Quotenstand beim Öffnen und aktualisieren ihn danach alle 30 Sekunden. Die Card zeigt die genutzten KI-Anfragen, nicht die danach manuell weitergeleiteten Anfragen.
