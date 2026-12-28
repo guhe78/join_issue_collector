@@ -6,8 +6,9 @@ function updateUserUI() {
   const user = getUserData();
   renderLoginInitials();
   document.getElementById("user-name").textContent = user.isGuest ? "" : user.name;
-  document.querySelector(".welcome-section h2").textContent =
-    user.isGuest ? "Good morning" : "Good morning,";
+  document.querySelector(".welcome-section h2").textContent = user.isGuest
+    ? "Good morning"
+    : "Good morning,";
 }
 
 function initWelcome() {
@@ -81,12 +82,15 @@ function updateSummary() {
 function updateUrgentDeadline() {
   const urgentDateEl = document.getElementById("urgent-date");
   if (!urgentDateEl) return;
+
   const mostUrgent = getMostUrgentTask(tasks);
   if (!mostUrgent) {
     urgentDateEl.textContent = "No urgent tasks";
     return;
   }
-  urgentDateEl.textContent = formatDate(mostUrgent.due_date);
+
+  const useShortMonth = window.matchMedia("(max-width: 390px)").matches;
+  urgentDateEl.textContent = formatDate(mostUrgent.due_date, useShortMonth);
 }
 
 /**

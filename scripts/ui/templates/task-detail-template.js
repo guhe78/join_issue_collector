@@ -21,7 +21,7 @@ function dialogTemplate(task, categoryClass) {
       <div class="detail-header">
         <div class="task-category-indicator">
           <div class="category-badge ${categoryClass}">${task.category}</div>
-          ${task.author_id === "n8n" ? '<img class="ai-generated-image" src="../assets/imgs/ai_generated.svg" alt="AI generated" />' : ""}
+          ${task.author_id === "n8n" ? '<div class="ai-wrapper"><img class="ai-generated-image" src="../assets/imgs/ai_generated.svg" alt="AI generated" /><span class="ai-generated-label">AI-generated ticket</span></div>' : ""}
         </div>
         <button class="close-btn" onclick="closeTaskDialog()">
           <img src="../assets/imgs/close.png" alt="Close" />

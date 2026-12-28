@@ -9,6 +9,7 @@ async function initSummary() {
   initEmailRequestCount();
   await getTasks();
   updateSummary();
+  window.matchMedia("(max-width: 390px)").addEventListener("change", updateUrgentDeadline);
   initCardLinks();
   setActiveLink();
 }

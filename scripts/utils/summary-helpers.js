@@ -56,11 +56,11 @@ function getMostUrgentTask(tasks) {
  * Validates the due date field in the task form.
  * @returns {boolean} True if the due date is valid, false otherwise.
  */
-function formatDate(dateString) {
+function formatDate(dateString, shortMonth = false) {
   const date = new Date(dateString);
 
   return date.toLocaleDateString("en-US", {
-    month: "long",
+    month: shortMonth ? "short" : "long",
     day: "numeric",
     year: "numeric",
   });

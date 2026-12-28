@@ -136,17 +136,17 @@
   padding: 20px;
 }
 
-.priority .icon-wrapper {
+.icon-wrapper {
   width: 52px;
   height: 52px;
   flex-shrink: 0;
 }
 
-.priority .text-wrapper {
+.text-wrapper {
   margin-left: 8px;
 }
 
-.priority .split-line-priority {
+.split-line-priority {
   margin: 0 12px;
   flex-shrink: 0;
 }
@@ -383,13 +383,6 @@
     padding: 32px 16px;
   }
 
-  .priority {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
-    gap: 8px;
-  }
-
   .card.priority,
   .card.email-requests {
     padding: 16px;
@@ -406,7 +399,7 @@
   }
 
   .split-line-priority {
-    display: none;
+    height: 68px;
   }
 
   .summary-container {
@@ -461,15 +454,41 @@
     padding: 8px;
   }
 
+  .deadline-text {
+    font-size: 14px;
+  }
+
   .split-line-priority {
     margin: 0 0;
   }
 
-  .priority {
-    gap: 12px;
+  .card.priority {
+    gap: 6px;
+  }
+
+  .text-wrapper {
+    gap: 2px;
+    margin-left: 0;
   }
 
   .summary-container {
     gap: 8px;
+  }
+
+  .icon-wrapper,
+  .priority .icon-wrapper {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 390px) {
+  .numbers {
+    font-size: 36px;
+  }
+
+  .card-font,
+  .task-text {
+    font-size: 14px;
   }
 }
